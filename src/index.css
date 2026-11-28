@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+/* KINZA HQ design tokens (proposed; light-first). Status colours are reserved for real statuses. */
+@theme {
+  --color-obsidian: #141414;
+  --color-ink: #1d1b19;
+  --color-ivory: #f5f1e9;
+  --color-paper: #fbf9f5;
+  --color-champagne: #b59b70;
+  --color-champagne-ink: #7a6440;
+  --color-line: #e6e0d4;
+  --color-line-strong: #d4ccbc;
+  --color-muted: #6b655c;
+  --color-subtle: #8c857a;
+
+  --color-good: #1f6b45;
+  --color-good-bg: #e6f2eb;
+  --color-warn: #8a5a00;
+  --color-warn-bg: #fbf0d9;
+  --color-bad: #a3322a;
+  --color-bad-bg: #f9e6e3;
+  --color-info: #2b5a8a;
+  --color-info-bg: #e5eef7;
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+
+  --radius-card: 14px;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-ivory text-ink antialiased;
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-champagne-ink);
+    outline-offset: 2px;
+  }
+  input,
+  select,
+  textarea,
+  button {
+    font: inherit;
+  }
+  ::selection {
+    background: var(--color-obsidian);
+    color: var(--color-ivory);
+  }
+}
+
+@layer components {
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+  .skeleton {
+    @apply rounded-md bg-line/70;
+    animation: pulse 1.4s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    50% {
+      opacity: 0.45;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

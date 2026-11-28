@@ -1,0 +1,43 @@
+{
+  "_comment": "Business setup used by `npm run setup:sql` and local mode. Emails are placeholders: replace them with the founders' real sign-in emails before generating the production setup SQL. Capabilities follow the handoff's access-control baseline and can be changed later only through a passed `team` proposal.",
+  "name": "KINZA NOIR",
+  "default_location_name": "Studio",
+  "founders": [
+    {
+      "full_name": "Muzammil Parvez",
+      "designation": "Co-Founder & Chief Executive Officer (CEO)",
+      "responsibilities": "Business, finance, budgets, commercial planning and vendor negotiations",
+      "ownership_bps": 2500,
+      "committed_capital_paise": 300000,
+      "email": "muzammil@example.com",
+      "capabilities": ["operations", "expense.submit", "proposals", "finance.post", "purchasing.manage"]
+    },
+    {
+      "full_name": "Anas Khan",
+      "designation": "Co-Founder & Chief Product and Technology Officer (CPTO)",
+      "responsibilities": "Product design, design assets, product development, web development and technology",
+      "ownership_bps": 2500,
+      "committed_capital_paise": 300000,
+      "email": "anas@example.com",
+      "capabilities": ["operations", "expense.submit", "proposals", "catalog.manage", "settings.manage"]
+    },
+    {
+      "full_name": "Rehan Rana",
+      "designation": "Co-Founder & Chief Marketing Officer (CMO)",
+      "responsibilities": "Marketing, sales, campaigns, channels and customer relationships",
+      "ownership_bps": 2500,
+      "committed_capital_paise": 300000,
+      "email": "rehan@example.com",
+      "capabilities": ["operations", "expense.submit", "proposals", "sales.manage"]
+    },
+    {
+      "full_name": "Mohd Ayan",
+      "designation": "Co-Founder & Head of Content and Creative Media",
+      "responsibilities": "Reels, photography, editing, content and publishing plans",
+      "ownership_bps": 2500,
+      "committed_capital_paise": 300000,
+      "email": "ayan@example.com",
+      "capabilities": ["operations", "expense.submit", "proposals", "content.manage"]
+    }
+  ]
+}

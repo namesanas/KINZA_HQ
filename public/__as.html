@@ -1,0 +1,5 @@
+<!doctype html><html><body><script>
+const q = new URLSearchParams(location.search);
+localStorage.setItem('kinza-hq-sandbox-user', q.get('u') || '00000000-0000-4000-8000-000000000002');
+location.replace(q.get('to') || '/app');
+</script></body></html>

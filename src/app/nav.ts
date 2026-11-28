@@ -1,0 +1,59 @@
+import { Home, ShoppingBag, Boxes, Wallet, LayoutGrid, type LucideIcon } from "lucide-react";
+
+export interface NavArea {
+  key: string;
+  label: string;
+  icon: LucideIcon;
+  to: string;
+  links: { to: string; label: string }[];
+}
+
+/** Five primary areas (bottom tabs on phones, sidebar sections on desktop). */
+export const AREAS: NavArea[] = [
+  { key: "home", label: "Home", icon: Home, to: "/app", links: [{ to: "/app", label: "Overview" }, { to: "/app/notifications", label: "Needs attention" }, { to: "/app/activity", label: "Activity" }] },
+  {
+    key: "commerce", label: "Commerce", icon: ShoppingBag, to: "/app/orders",
+    links: [
+      { to: "/app/orders", label: "Orders" },
+      { to: "/app/products", label: "Products" },
+      { to: "/app/customers", label: "Customers" },
+      { to: "/app/returns", label: "Returns" },
+    ],
+  },
+  {
+    key: "operations", label: "Operations", icon: Boxes, to: "/app/inventory",
+    links: [
+      { to: "/app/inventory", label: "Inventory" },
+      { to: "/app/purchases", label: "Purchases" },
+      { to: "/app/suppliers", label: "Suppliers" },
+      { to: "/app/production", label: "Production" },
+    ],
+  },
+  {
+    key: "finance", label: "Finance", icon: Wallet, to: "/app/finance",
+    links: [
+      { to: "/app/finance", label: "Overview" },
+      { to: "/app/finance/transactions", label: "Transactions" },
+      { to: "/app/finance/expenses", label: "Expenses" },
+      { to: "/app/finance/capital", label: "Capital" },
+      { to: "/app/finance/reports", label: "Reports" },
+    ],
+  },
+  {
+    key: "workspace", label: "Workspace", icon: LayoutGrid, to: "/app/workspace",
+    links: [
+      { to: "/app/workspace", label: "Overview" },
+      { to: "/app/tasks", label: "Tasks" },
+      { to: "/app/proposals", label: "Proposals" },
+      { to: "/app/settings/business", label: "Settings" },
+    ],
+  },
+];
+
+export function areaFor(path: string): NavArea {
+  if (path === "/app" || path.startsWith("/app/notifications") || path.startsWith("/app/activity")) return AREAS[0];
+  if (/^\/app\/(orders|products|customers|returns)/.test(path)) return AREAS[1];
+  if (/^\/app\/(inventory|purchases|suppliers|production)/.test(path)) return AREAS[2];
+  if (path.startsWith("/app/finance")) return AREAS[3];
+  return AREAS[4];
+}
