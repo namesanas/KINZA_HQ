@@ -4,6 +4,8 @@ Private, mobile-first business workspace for the four KINZA NOIR founders. It co
 
 Built from `docs/product-requirements.md` (the developer handoff). Internal management records only: **not** proof of incorporation, equity, GST registration or tax compliance.
 
+- **New to this? Start with [docs/how-to-make-changes.md](docs/how-to-make-changes.md)**: the beginner routine for changing and deploying HQ and the website.
+
 ## Quick start (no accounts needed)
 ```bash
 npm install
