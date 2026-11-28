@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>KINZA HQ — User Guide</title>
+<style>
+  @page { size: A4; margin: 16mm 15mm 18mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Inter, system-ui, sans-serif; color: #1d1b19; font-size: 10.5pt; line-height: 1.5; margin: 0; }
+  h1, h2, h3 { color: #141414; line-height: 1.2; }
+  h1 { font-size: 22pt; margin: 0 0 6pt; }
+  h2 { font-size: 15pt; margin: 0 0 8pt; padding-bottom: 5pt; border-bottom: 1.5pt solid #b59b70; break-after: avoid; }
+  h3 { font-size: 11.5pt; margin: 14pt 0 4pt; break-after: avoid; }
+  p { margin: 0 0 7pt; }
+  ul, ol { margin: 0 0 8pt; padding-left: 16pt; }
+  li { margin: 0 0 3pt; }
+  section { break-before: page; }
+  .cover { height: 250mm; display: flex; flex-direction: column; justify-content: center; }
+  .wordmark { font-family: Georgia, "Palatino Linotype", serif; letter-spacing: 0.3em; font-size: 30pt; color: #141414; }
+  .sub { color: #6b655c; font-size: 13pt; margin-top: 8pt; }
+  .meta { margin-top: 40pt; color: #6b655c; font-size: 10pt; }
+  figure { margin: 8pt 0 12pt; break-inside: avoid; }
+  figure img { width: 100%; border: 0.75pt solid #d4ccbc; border-radius: 6pt; display: block; }
+  figure.phone img { width: 46%; margin: 0 auto; }
+  figcaption { font-size: 8.5pt; color: #6b655c; margin-top: 4pt; text-align: center; }
+  .tip { background: #f5f1e9; border-left: 3pt solid #b59b70; padding: 7pt 10pt; margin: 8pt 0 10pt; border-radius: 0 6pt 6pt 0; break-inside: avoid; }
+  .warn { background: #fbf0d9; border-left: 3pt solid #8a5a00; padding: 7pt 10pt; margin: 8pt 0 10pt; border-radius: 0 6pt 6pt 0; break-inside: avoid; }
+  .tip b, .warn b { display: block; margin-bottom: 2pt; }
+  table { width: 100%; border-collapse: collapse; margin: 6pt 0 12pt; font-size: 9.5pt; break-inside: avoid; }
+  th, td { text-align: left; padding: 5pt 6pt; border-bottom: 0.75pt solid #e6e0d4; vertical-align: top; }
+  th { background: #f5f1e9; font-weight: 600; }
+  .steps { counter-reset: s; list-style: none; padding-left: 0; }
+  .steps li { counter-increment: s; padding-left: 22pt; position: relative; margin-bottom: 5pt; }
+  .steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 15pt; height: 15pt; border-radius: 50%; background: #141414; color: #f5f1e9; font-size: 8pt; font-weight: 600; text-align: center; line-height: 15pt; }
+  .toc { columns: 2; column-gap: 24pt; padding-left: 14pt; }
+  .toc li { margin-bottom: 4pt; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12pt; }
+  kbd { border: 0.75pt solid #d4ccbc; border-radius: 3pt; padding: 0 3pt; font-size: 8.5pt; }
+  .path { font-weight: 600; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="wordmark">KINZA HQ</div>
+  <div class="sub">User guide for the KINZA NOIR founders</div>
+  <p style="margin-top:18pt;max-width:120mm">How to run the business in one place: orders, stock, printing, money, decisions and the creative work, from your phone or laptop.</p>
+  <div class="meta">Version 1.0 · November 2026 · Private &amp; confidential<br>Screens shown use the sandbox's <b>sample data</b>. Your real numbers will differ.</div>
+</div>
+
+<section>
+  <h2>Contents</h2>
+  <ol class="toc">
+    <li>What KINZA HQ is</li>
+    <li>Signing in and installing on your phone</li>
+    <li>Finding your way around</li>
+    <li>Selling: orders from start to finish</li>
+    <li>Returns and refunds</li>
+    <li>Stock</li>
+    <li>Buying blanks and materials</li>
+    <li>Print runs</li>
+    <li>Money: capital, expenses, payouts</li>
+    <li>Reports and the weekly review</li>
+    <li>Decisions, votes and settings</li>
+    <li>Designs and costing</li>
+    <li>Channels and importing orders</li>
+    <li>Marketing</li>
+    <li>Content studio</li>
+    <li>Tasks, meetings and documents</li>
+    <li>Notifications</li>
+    <li>Who can do what</li>
+    <li>Golden rules</li>
+    <li>Practising in the sandbox</li>
+    <li>Questions and fixes</li>
+  </ol>
+
+  <h2 style="margin-top:20pt">1. What KINZA HQ is</h2>
+  <p>KINZA HQ is the four founders' private workspace. It replaces spreadsheets and chat messages with <b>one shared record</b> of what came in, what went out, who did what, what is in stock, what is owed and what needs attention.</p>
+  <ul>
+    <li><b>Everyone sees the same truth.</b> All four founders can see every record.</li>
+    <li><b>Changes follow permissions.</b> Each founder can act in their own area (see section 18). The system itself enforces this, not just the buttons.</li>
+    <li><b>Nothing is secretly edited or deleted.</b> Mistakes are fixed with a correction or a reversal, and every action is logged with who did it.</li>
+    <li><b>Numbers are worked out from records.</b> Cash, stock and profit are calculated from what was actually recorded, never typed in as totals.</li>
+  </ul>
+  <div class="tip"><b>It's a management tool, not a legal record.</b> HQ is not proof of incorporation, GST registration or tax filing. Its accounting defaults should be reviewed by an accountant before you rely on them for taxes.</div>
+</section>
+
+<section>
+  <h2>2. Signing in and installing on your phone</h2>
+  <ol class="steps">
+    <li>You'll get an <b>invitation email</b>. HQ is invitation-only; there is no public sign-up.</li>
+    <li>Open the link and choose a password (at least 10 characters). Next time, sign in with your email and password, or tap <b>Email me a link instead</b>.</li>
+    <li>The first time you sign in, HQ links your account to your founder record automatically.</li>
+    <li><b>Install it like an app.</b> On Android (Chrome), tap ⋮ then <b>Add to Home screen</b>. On iPhone (Safari), tap Share then <b>Add to Home Screen</b>.</li>
+  </ol>
+  <figure><img src="img/login.png" alt="Sign-in screen"><figcaption>Sign-in. In the sandbox you pick a founder; the real app asks for your email and password.</figcaption></figure>
+  <div class="warn"><b>Keep your account to yourself.</b> Never share your password. Every action is recorded under the account that did it. Forgot it? Use <b>Forgot password?</b> on the sign-in screen.</div>
+</section>
+
+<section>
+  <h2>3. Finding your way around</h2>
+  <p>Everything is grouped into <b>five areas</b>: a sidebar on a laptop, tabs along the bottom on a phone.</p>
+  <table>
+    <tr><th>Area</th><th>What's inside</th></tr>
+    <tr><td><b>Home</b></td><td>Overview dashboard, Notifications, Weekly review, Activity log</td></tr>
+    <tr><td><b>Commerce</b></td><td>Orders, Products, Costing, Customers, Returns, Channels &amp; import</td></tr>
+    <tr><td><b>Operations</b></td><td>Inventory, Purchases, Suppliers, Production (print runs)</td></tr>
+    <tr><td><b>Finance</b></td><td>Overview, Transactions, Expenses, Capital, Settlements, Reports</td></tr>
+    <tr><td><b>Workspace</b></td><td>Tasks, Proposals, Designs, Marketing, Content, Meetings, Documents, Settings</td></tr>
+  </table>
+  <figure><img src="img/home.png" alt="Home dashboard"><figcaption>Home: cash, sales, open orders, stock, what needs attention, your tasks and recent activity.</figcaption></figure>
+  <ul>
+    <li><b>Search and quick actions:</b> tap the search box (or press <kbd>Ctrl</kbd> <kbd>K</kbd>). Type an order number, customer, SKU, supplier, task, design or document, or pick a quick action such as <i>Create order</i> or <i>Add expense</i>.</li>
+    <li><b>The bell</b> shows your unread notifications (section 17).</li>
+    <li><b>Offline:</b> if you lose signal, a yellow banner appears. You can look around, but nothing can be saved until you're back online. HQ never pretends something was saved.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>4. Selling: orders from start to finish</h2>
+  <p>Every channel (Instagram, WhatsApp, website, offline, marketplaces) uses the same order system. Each order has <b>three separate statuses</b>: the order itself, payment and fulfilment. For example, a cash-on-delivery order can be <i>delivered</i> but still <i>unpaid</i>.</p>
+  <figure><img src="img/orders.png" alt="Orders list"><figcaption>Orders: tabs for To confirm, To ship, Unpaid and more, with all three statuses shown on every row.</figcaption></figure>
+  <h3>The normal flow</h3>
+  <ol class="steps">
+    <li><b>New order</b>: choose the channel, the customer (existing or new), address, items (available stock is shown), discount, shipping and payment method. Save it as a <b>draft</b>.</li>
+    <li><b>Confirm</b>: HQ <b>reserves the stock</b> straight away. If there isn't enough, it tells you exactly which SKU is short. Two founders can never sell the same last tee.</li>
+    <li><b>Pack</b>: tick the packing checklist.</li>
+    <li><b>Dispatch</b>: enter the courier, AWB number and tracking link (and the courier charge, if you paid one). This removes the stock and records the sale.</li>
+    <li><b>Mark delivered</b>, or <i>Delivery failed</i> if it comes back.</li>
+    <li><b>Record payment</b> whenever money arrives: UPI, COD remittance, cash. The balance due updates automatically.</li>
+  </ol>
+  <figure><img src="img/order-new.png" alt="New order form"><figcaption>New order: the total shown is an estimate; HQ works out the real total when you save.</figcaption></figure>
+</section>
+
+<section>
+  <figure><img src="img/order-detail.png" alt="Order detail"><figcaption>An order: items, totals, customer, shipment and payments. Only the actions that make sense right now are shown.</figcaption></figure>
+  <h3>Discount codes</h3>
+  <p>On a <b>draft</b> order, type a code (e.g. DROP01) under Totals and tap <b>Apply</b>. HQ checks the dates, minimum order and usage limit, and calculates the discount itself.</p>
+  <h3>Cancelling</h3>
+  <p><b>Cancel</b> works only before dispatch and needs a reason. The reserved stock is released. If the customer had already paid, the order shows <i>Refund pending</i>. Once an order has shipped, use a return instead.</p>
+  <div class="tip"><b>When does a sale count as revenue?</b> By default, when it's dispatched. The founders can switch this to "on delivery" in Settings, by proposal.</div>
+
+  <h2 style="margin-top:16pt">5. Returns and refunds</h2>
+  <ol class="steps">
+    <li>On a dispatched order tap <b>Start return</b>, then choose the items and a reason. You can't return more than was shipped.</li>
+    <li>When the parcel arrives, <b>Receive</b> it in Commerce → Returns. The tees go into <b>quarantine</b>, not back on sale.</li>
+    <li><b>Inspect</b> each unit: <i>restock</i> it (it becomes sellable again) or <i>write it off</i> (damaged).</li>
+    <li>Refunds are separate. A founder with finance permission records the refund on the order, with the UPI or bank reference as proof. A refund can never be more than was paid.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>6. Stock</h2>
+  <figure><img src="img/inventory.png" alt="Inventory"><figcaption>Inventory: on hand, reserved, available, in production, quarantined, incoming and value for every item.</figcaption></figure>
+  <ul>
+    <li><b>Available = on hand − reserved.</b> Stock that's been ordered from a supplier but hasn't arrived (<i>incoming</i>) is never counted as available.</li>
+    <li>Tap an item to see its <b>movement history</b>: every unit in or out, why, and who did it.</li>
+    <li><b>Stock count / correction</b> fixes a miscount and always needs a reason. You can never just edit a number.</li>
+    <li><b>Move / quarantine</b> sets units aside (e.g. a damaged batch) or moves them to another location such as a printer.</li>
+    <li><b>Write off</b> removes damaged or lost units, and their cost is recorded as an expense.</li>
+    <li>Low-stock items are flagged when available stock falls to their reorder point.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>7. Buying blanks and materials</h2>
+  <figure><img src="img/purchases.png" alt="Purchases"><figcaption>Purchases: purchase orders, goods received and supplier bills.</figcaption></figure>
+  <h3>Three ways to record a purchase</h3>
+  <table>
+    <tr><th>Use</th><th>When</th></tr>
+    <tr><td><b>Quick purchase</b></td><td>You bought and paid on the spot. Stock, bill and payment are recorded in one go.</td></tr>
+    <tr><td><b>Receive stock</b></td><td>Goods arrived without a purchase order. A bill is created and paid later.</td></tr>
+    <tr><td><b>Purchase order</b></td><td>You order first and receive later, possibly in parts. Receive against the PO when goods arrive.</td></tr>
+  </table>
+  <ul>
+    <li>When receiving, enter how many <b>arrived</b> and how many you <b>accept</b>. Rejected units go to quarantine and aren't billed.</li>
+    <li>If more arrived than was ordered, or the price differs from the PO, HQ asks for a short note instead of quietly accepting it.</li>
+    <li><b>Spending limit:</b> once the founders agree a limit, anything above it needs a passed purchase or budget proposal (section 11).</li>
+    <li>Attach the supplier's invoice to the bill (Bills tab → Attach invoice).</li>
+  </ul>
+</section>
+
+<section>
+  <h2>8. Print runs</h2>
+  <figure><img src="img/production.png" alt="Production"><figcaption>Production: each print run from draft to completed.</figcaption></figure>
+  <ol class="steps">
+    <li><b>New print run</b>: choose the finished product and size, the planned quantity, the method (DTF, screen…), the printer and, ideally, the <b>approved artwork version</b>.</li>
+    <li><b>Issue materials</b>: blanks (and packaging) move from stock to <i>in production</i>.</li>
+    <li><b>Add printing cost</b> (finance): what the printer charged, paid now or as a bill.</li>
+    <li><b>Complete with QC</b>: enter good and rejected units, return any unused blanks, and tick the QC checklist. Good tees enter stock at their true cost (blank + printing); rejects go to quarantine.</li>
+  </ol>
+  <div class="tip"><b>Numbers must add up.</b> If you issued 10 blanks, good + rejected + returned must account for all 10. Otherwise HQ asks you to explain the difference.</div>
+</section>
+
+<section>
+  <h2>9. Money: capital, expenses, payouts</h2>
+  <figure><img src="img/finance.png" alt="Finance overview"><figcaption>Finance overview: money in each account, this month's profit, what's owed, capital received, the reinvestment window and the reconciliation checks.</figcaption></figure>
+  <h3>Capital</h3>
+  <p>Each founder <b>committed</b> ₹3,000. Commitments aren't cash until <b>Record capital received</b> is used (finance permission), into the account the money actually went to. Extra capital never changes the 25% ownership automatically.</p>
+  <h3>Expenses</h3>
+  <ol class="steps">
+    <li>Anyone can <b>Add expense</b>: amount, category, description, and whether the business paid or <i>you paid personally</i>. Attach the receipt photo or PDF.</li>
+    <li>The finance founder <b>approves and posts</b> it, or rejects it with a reason.</li>
+    <li>If you paid personally, finance <b>reimburses</b> you later and HQ tracks what's owed to you.</li>
+  </ol>
+  <h3>Other money actions (finance)</h3>
+  <ul>
+    <li><b>Move money</b> between your own accounts (e.g. bank → cash). This is never counted as income or expense.</li>
+    <li><b>Pay supplier bills</b>, in full or in part.</li>
+    <li><b>Settlements</b>: when a marketplace pays out for a batch of orders, record each order's amount and the fees taken. Orders paid short are flagged.</li>
+    <li><b>Reverse</b> a wrong entry: the original stays and a reversal cancels it out.</li>
+  </ul>
+  <div class="warn"><b>An account can't go below zero.</b> If HQ says "not enough money recorded", record the money coming in first (e.g. capital received) or pay from another account.</div>
+</section>
+
+<section>
+  <figure><img src="img/expenses.png" alt="Expenses"><figcaption>Expenses: pending, posted, rejected and reimbursed, with receipts attached.</figcaption></figure>
+  <h2 style="margin-top:12pt">10. Reports and the weekly review</h2>
+  <ul>
+    <li><b>Finance → Reports</b>: profit &amp; loss for any period, trial balance and stock value. Each one exports to CSV.</li>
+    <li><b>Reconciliation checks</b> (Finance overview): HQ cross-checks stock against the books, payments against orders, and bills against what's owed. Green means everything matches. Red never gets fixed automatically; find the cause and correct it.</li>
+    <li><b>Home → Weekly review</b>: one page per week covering sales by channel, top products, dispatch speed, returns, print yield, expenses, cash, tasks and decisions. Use <b>Print / save PDF</b> for your weekly meeting.</li>
+    <li>Every list has <b>Export CSV</b>.</li>
+  </ul>
+  <figure><img src="img/review.png" alt="Weekly review"><figcaption>The weekly review, generated from posted records.</figcaption></figure>
+</section>
+
+<section>
+  <h2>11. Decisions, votes and settings</h2>
+  <p>Each founder has <b>one equal vote</b>. Big decisions are made with <b>proposals</b> in Workspace → Proposals.</p>
+  <figure><img src="img/proposals.png" alt="Proposals"><figcaption>Proposals: open votes, drafts and decided ones.</figcaption></figure>
+  <ol class="steps">
+    <li><b>Create</b> a proposal: the type, title, why, and for spending the amount.</li>
+    <li><b>Open voting</b>. HQ locks the rule at that moment: ordinary decisions need <b>3 of 4</b>, major ones (ownership, capital, policy, team access) need <b>4 of 4</b>.</li>
+    <li>Each founder votes <b>Approve, Reject or Abstain</b>. A missing vote is never an approval, and neither is the deadline passing.</li>
+    <li>Once passed, tap <b>Apply</b> to make the change happen exactly as voted. If you need to change a proposal after voting started, use <b>Revise</b>; the votes start again.</li>
+  </ol>
+  <h3>Founder decisions (Settings → Business)</h3>
+  <figure><img src="img/settings.png" alt="Business settings"><figcaption>Decisions still open (e.g. reinvestment start date, spending limit) are shown as "not decided yet" and flagged on Home.</figcaption></figure>
+  <p>The reinvestment start date, voting rules, spending limit, when sales count as revenue, and how printing waste is costed can only change by a <b>policy proposal</b>. Tap <b>Propose a change</b> next to any of them. Small operational settings (order number prefix, low-stock level) can be edited directly by the founder with settings permission.</p>
+</section>
+
+<section>
+  <h2>12. Designs and costing</h2>
+  <figure><img src="img/designs.png" alt="Designs board"><figcaption>Designs move from idea through sample review to launched.</figcaption></figure>
+  <ul>
+    <li>Stages: idea → researching → designing → sample requested → sample review → approved → ready to launch → launched.</li>
+    <li><b>Originality check:</b> before artwork can be approved, record that it's original: no copied logos, characters or other people's art.</li>
+    <li><b>Artwork versions:</b> upload or link each version. Once <b>approved</b>, a file is locked and can never be swapped, only replaced by a new version.</li>
+    <li>To launch, link the design to its product and set the product to active. After launch, the design shows units sold, revenue and returns.</li>
+  </ul>
+  <h3>Costing calculator (Commerce → Costing)</h3>
+  <p>Price − blank − printing − packaging − shipping you pay − platform fees − marketing − expected returns = <b>profit per tee</b>. <b>Fill from current figures</b> uses your real latest costs. Save scenarios and compare them side by side. This is a planning estimate, not the actual books.</p>
+  <figure><img src="img/costing.png" alt="Costing"><figcaption>Costing: live result, breakdown and saved scenarios.</figcaption></figure>
+</section>
+
+<section>
+  <h2>13. Channels and importing orders</h2>
+  <figure><img src="img/channels.png" alt="Channels and import"><figcaption>Commerce → Channels &amp; import.</figcaption></figure>
+  <ol class="steps">
+    <li>In the marketplace's seller panel, <b>export your orders as CSV</b>.</li>
+    <li>In HQ choose the channel and the file. HQ matches the columns automatically; check them.</li>
+    <li>Tap <b>Preview</b>. Nothing is saved yet. Each row shows ready, already imported or a problem.</li>
+    <li>Tap <b>Import</b>. Orders are created (and confirmed, if ticked) and you get a row-by-row report you can download.</li>
+  </ol>
+  <ul>
+    <li><b>No duplicates, ever.</b> Importing the same file again skips orders already imported.</li>
+    <li>Map marketplace listing IDs (ASIN, FSN…) to your SKUs on the <b>Listings</b> tab. All channels share the same stock.</li>
+    <li>Live connections to marketplaces and couriers aren't switched on yet. They'll be added once sales volume justifies them.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>14. Marketing</h2>
+  <figure><img src="img/marketing.png" alt="Marketing"><figcaption>Workspace → Marketing: campaigns, influencers, discount codes, follow-ups.</figcaption></figure>
+  <ul>
+    <li><b>Campaigns</b>: budget, dates, owner and creative. Add results per period (spend, reach, clicks, orders, revenue) and say where each number came from. HQ calculates return on spend and cost per order, and labels typed-in numbers as manual.</li>
+    <li><b>Discount codes</b>: percent or fixed, cap, minimum order, dates, usage limit, linked to a campaign so you can see how many orders used it.</li>
+    <li><b>Influencers</b>: from prospect to contacted, agreed, content live and paid, with fee, gifted items and the content link.</li>
+    <li><b>Follow-ups</b>: wholesale enquiries, repeat buyers and unhappy customers, with a due date and owner.</li>
+  </ul>
+
+  <h2 style="margin-top:14pt">15. Content studio</h2>
+  <figure><img src="img/content.png" alt="Content studio"><figcaption>Workspace → Content: board, calendar and published posts.</figcaption></figure>
+  <p>Idea → script → shoot → edit → review → approved → scheduled → published. Content must be <b>approved</b> before it can be scheduled or published. After posting, add the link and the numbers from Instagram Insights, with their source. Keep raw video in shared storage and paste the link. Scheduling here is a plan; you still post from Instagram.</p>
+</section>
+
+<section>
+  <h2>16. Tasks, meetings and documents</h2>
+  <figure><img src="img/tasks.png" alt="Tasks"><figcaption>Tasks: mine, all, or a board by status.</figcaption></figure>
+  <ul>
+    <li><b>Tasks</b>: title, owner, priority, due date, status and comments. Overdue tasks are marked clearly.</li>
+    <li><b>Meetings</b>: agenda and notes, <b>decisions</b> (permanent; anything formal also needs a proposal), action items (which become tasks) and attachments.</li>
+    <li><b>Documents</b>: the private vault for the founders' agreement, invoices, receipts, quotes and artwork.
+      <ul>
+        <li>Upload a <b>new version</b> instead of replacing a file. Old files are archived, never deleted.</li>
+        <li>Allowed: PDF, images, Office files, CSV, AI/PSD and ZIP, up to 25 MB. SVG and HTML are blocked for safety.</li>
+        <li>Download links expire after a minute.</li>
+      </ul>
+    </li>
+  </ul>
+  <figure><img src="img/documents.png" alt="Documents"><figcaption>Workspace → Documents.</figcaption></figure>
+</section>
+
+<section>
+  <h2>17. Notifications</h2>
+  <figure><img src="img/notifications.png" alt="Notifications"><figcaption>Your notifications: vote needed, tasks due, orders to ship, low stock, overdue payments, returns to inspect and more.</figcaption></figure>
+  <ul>
+    <li>They're worked out from the records and <b>clear themselves</b> once the thing is done (e.g. you voted, the order shipped).</li>
+    <li><b>Snooze</b> (1 day, 3 days or a week), <b>Mark read</b>, or <b>mute</b> a whole type in Notification settings.</li>
+    <li>Founders only get the alerts relevant to their permissions (e.g. "review expense" goes to finance).</li>
+    <li>There are no phone push or email alerts yet. Check the bell in the app.</li>
+  </ul>
+
+  <h2 style="margin-top:14pt">18. Who can do what</h2>
+  <p>Everyone can <b>see</b> everything. These are the defaults for <b>changing</b> things. Changing someone's permissions needs a 4-of-4 team proposal.</p>
+  <table>
+    <tr><th>Action</th><th>Muzammil</th><th>Anas</th><th>Rehan</th><th>Ayan</th></tr>
+    <tr><td>Stock, packing, dispatch, print runs, tasks, documents</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+    <tr><td>Submit expenses, create proposals, vote</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+    <tr><td>Post money: capital, approve expenses, pay bills, refunds, payouts</td><td>✓</td><td></td><td></td><td></td></tr>
+    <tr><td>Suppliers, purchase orders, direct receipts</td><td>✓</td><td></td><td></td><td></td></tr>
+    <tr><td>Products, designs, materials, operational settings</td><td></td><td>✓</td><td></td><td></td></tr>
+    <tr><td>Orders, customers, campaigns, codes, channels, imports</td><td></td><td></td><td>✓</td><td></td></tr>
+    <tr><td>Content studio</td><td></td><td></td><td></td><td>✓</td></tr>
+  </table>
+  <p>If a button is greyed out, the note next to it explains which permission it needs.</p>
+</section>
+
+<section>
+  <h2>19. Golden rules</h2>
+  <ol>
+    <li><b>Record things when they happen.</b> An order when it's agreed, payment when it lands, stock when it arrives.</li>
+    <li><b>Never fix by deleting.</b> Use the correction tools: reverse, adjust with a reason, return, cancel.</li>
+    <li><b>Money in before money out.</b> Record capital and customer payments into the right account so payments from it work.</li>
+    <li><b>Attach proof.</b> Receipts on expenses, invoices on bills, references on refunds.</li>
+    <li><b>Decide together.</b> Anything that changes ownership, rules, big spending or access goes through a proposal.</li>
+    <li><b>Check reconciliation weekly.</b> Use the weekly review in your founders' meeting.</li>
+    <li><b>Don't share logins.</b> Each founder signs in as themselves.</li>
+  </ol>
+  <div class="tip"><b>Pressed save twice, or lost signal mid-save?</b> HQ recognises a repeated save and never records the same payment, order or stock movement twice.</div>
+
+  <h2 style="margin-top:14pt">20. Practising in the sandbox</h2>
+  <p>The <b>sandbox</b> is a practice copy of HQ that runs entirely in your browser with <b>fake sample data</b>. A beige banner says so. It follows exactly the same rules as the real app, so it's a safe place to learn: confirm orders, run a print, vote. To start over, use <b>Reset sandbox data</b> on its sign-in screen. Nothing in the sandbox reaches the real business.</p>
+  <figure class="phone"><img src="img/phone-home.png" alt="HQ on a phone"><figcaption>HQ on a phone, with the five areas along the bottom.</figcaption></figure>
+</section>
+
+<section>
+  <h2>21. Questions and fixes</h2>
+  <table>
+    <tr><th>You see</th><th>What it means / what to do</th></tr>
+    <tr><td>"Not enough stock: 0 available, 2 needed"</td><td>Other confirmed orders have reserved the units, or they haven't been printed yet. Print more, or cancel or adjust another order.</td></tr>
+    <tr><td>"That account doesn't have enough money recorded"</td><td>Record the money coming in first (capital, customer payment, transfer), or pay from another account.</td></tr>
+    <tr><td>"This needs a passed founder proposal"</td><td>The amount is above the agreed spending limit. Create a purchase or budget proposal, get the votes, then link it.</td></tr>
+    <tr><td>"You don't have permission to do that"</td><td>That action belongs to another founder's area (section 18). Ask them, or propose a permission change.</td></tr>
+    <tr><td>"Outputs don't match the blanks used"</td><td>Good + rejected + returned must equal the blanks issued for a print run. Recount, or explain the difference.</td></tr>
+    <tr><td>"That setting changes only through a founder proposal"</td><td>It's a governance decision. Use <b>Propose a change</b> in Settings → Business.</td></tr>
+    <tr><td>Yellow "You're offline" banner</td><td>Reconnect. Nothing you do offline is saved.</td></tr>
+    <tr><td>A reconciliation check is red</td><td>Something doesn't match. Open the details, find the record and correct it with a reversal or adjustment.</td></tr>
+    <tr><td>"A new version of KINZA HQ is ready"</td><td>Tap <b>Update</b> when you're not in the middle of a form.</td></tr>
+  </table>
+  <p style="margin-top:14pt;color:#6b655c">Technical setup, deployment and backups are covered in the repository's README and <i>docs/</i> folder.</p>
+</section>
+
+</body>
+</html>
