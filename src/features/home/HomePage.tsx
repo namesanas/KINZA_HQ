@@ -63,6 +63,9 @@ export default function HomePage() {
                 </option>
               ))}
             </Select>
+            <ButtonLink to="/app/review" variant="ghost">
+              Weekly review
+            </ButtonLink>
             <ButtonLink to="/app/orders/new" variant="primary" icon={<Plus className="size-4" aria-hidden />}>
               New order
             </ButtonLink>

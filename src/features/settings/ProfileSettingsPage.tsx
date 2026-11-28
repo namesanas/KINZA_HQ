@@ -13,7 +13,7 @@ import { SettingsNav } from "./SettingsNav";
 export default function ProfileSettingsPage() {
   const { membership, user, businessName, refresh, signOut, backend } = useSession();
   const toast = useToast();
-  const profile = useList<{ user_id: string; display_name: string; email: string | null }>("profiles", { filters: [["user_id", "eq", user?.id ?? ""]] }, { enabled: Boolean(user) });
+  const profile = useList<{ user_id: string; display_name: string; email: string | null }>("profiles", { filters: [["user_id", "eq", user?.id ?? ""]], noBusiness: true }, { enabled: Boolean(user) });
   const founder = useOne<Founder>("founders", membership?.founder_id ?? undefined);
   // update_my_profile takes no business argument, so p_business is explicitly left out
   const save = useCommand<{ p_display_name: string; p_business: undefined }>("update_my_profile", { success: "Name saved" });

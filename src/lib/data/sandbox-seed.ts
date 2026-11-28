@@ -118,4 +118,27 @@ export async function seedSandbox(db: PGlite, business: string, users: U[]) {
   await call(muzammil, "open_proposal", { p_proposal: pol });
   await call(muzammil, "cast_vote", { p_proposal: pol, p_choice: "approve" });
   await call(rehan, "cast_vote", { p_proposal: pol, p_choice: "approve" });
+
+  // Phase 2: a launched design and one in sample review
+  const d1 = await call<string>(anas, "create_design", {
+    p: { code: "D001", title: "Through-Needle (sample)", category: "signature", owner_founder_id: f.a, target_audience: "18–28, streetwear" },
+  });
+  await call(anas, "set_design_rights", { p_design: d1, p_status: "clear", p_note: "Sample: drawn in-house, no third-party marks" });
+  for (const st of ["researching", "designing", "sample_requested", "sample_review"]) await call(anas, "move_design_stage", { p_design: d1, p_stage: st });
+  const v1 = await call<string>(anas, "add_design_version", { p_design: d1, p: { artwork_ref: "sample-artwork-d001-v1 (no file in sandbox)", notes: "Final print file" } });
+  await call(anas, "approve_design_version", { p_version: v1 });
+  await call(anas, "link_design_product", { p_design: d1, p_product: p1 });
+  for (const st of ["approved", "ready_to_launch", "launched"]) await call(anas, "move_design_stage", { p_design: d1, p_stage: st });
+
+  const d2 = await call<string>(anas, "create_design", { p: { code: "D002", title: "Running Stitch (sample)", owner_founder_id: f.a, proposed_launch: day(21) } });
+  for (const st of ["researching", "designing", "sample_requested", "sample_review"]) await call(anas, "move_design_stage", { p_design: d2, p_stage: st });
+  await call(anas, "add_design_version", { p_design: d2, p: { artwork_ref: "sample-artwork-d002-v1", test_result: "Wash test pending" } });
+  await call(rehan, "add_design_note", { p_design: d2, p_body: "Customers on Instagram liked the dashed outline (sample note)" });
+
+  // a meeting with a decision and an action item
+  const mt = await call<string>(muzammil, "save_meeting", {
+    p: { title: "Weekly sync (sample)", meeting_date: day(-2), attendees: [f.m, f.a, f.r, f.y], agenda: "Drop 01 launch, capital", notes: "Sample notes." },
+  });
+  await call(muzammil, "add_meeting_decision", { p_meeting: mt, p_body: "Launch Drop 01 on Instagram first (sample decision)" });
+  await call(muzammil, "save_task", { p: { title: "Draft launch caption", owner_founder_id: f.r, entity_type: "meeting", entity_id: mt, due_date: day(3) } });
 }

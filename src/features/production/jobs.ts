@@ -11,6 +11,7 @@ export interface Job {
   ref: string;
   title: string;
   design_ref: string;
+  design_version_id?: string | null;
   output_item_id: string;
   output_sku: string;
   output_name: string;

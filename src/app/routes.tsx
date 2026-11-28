@@ -10,6 +10,13 @@ const p = <T extends { default: React.ComponentType }>(f: () => Promise<T>) => l
 const HomePage = p(() => import("@/features/home/HomePage"));
 const NotificationsPage = p(() => import("@/features/home/NotificationsPage"));
 const ActivityPage = p(() => import("@/features/activity/ActivityPage"));
+const WeeklyReviewPage = p(() => import("@/features/review/WeeklyReviewPage"));
+const CostingPage = p(() => import("@/features/costing/CostingPage"));
+const DesignsPage = p(() => import("@/features/designs/DesignsPage"));
+const DesignDetailPage = p(() => import("@/features/designs/DesignDetailPage"));
+const MeetingsPage = p(() => import("@/features/meetings/MeetingsPage"));
+const MeetingDetailPage = p(() => import("@/features/meetings/MeetingDetailPage"));
+const DocumentsPage = p(() => import("@/features/documents/DocumentsPage"));
 
 const OrdersPage = p(() => import("@/features/orders/OrdersPage"));
 const OrderEditPage = p(() => import("@/features/orders/OrderEditPage"));
@@ -59,6 +66,13 @@ export const routes: RouteObject[] = [
       { index: true, element: <HomePage /> },
       { path: "notifications", element: <NotificationsPage /> },
       { path: "activity", element: <ActivityPage /> },
+      { path: "review", element: <WeeklyReviewPage /> },
+      { path: "costing", element: <CostingPage /> },
+      { path: "designs", element: <DesignsPage /> },
+      { path: "designs/:id", element: <DesignDetailPage /> },
+      { path: "meetings", element: <MeetingsPage /> },
+      { path: "meetings/:id", element: <MeetingDetailPage /> },
+      { path: "documents", element: <DocumentsPage /> },
 
       { path: "orders", element: <OrdersPage /> },
       { path: "orders/new", element: <OrderEditPage /> },

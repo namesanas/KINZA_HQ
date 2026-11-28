@@ -1,4 +1,4 @@
-import { useMemo, useState, type FormEvent, type ReactNode } from "react";
+import { useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { Plus } from "lucide-react";
@@ -9,6 +9,8 @@ import { Button, Card, Details, EmptyState, LoadingRows, MoneyField, PageHeader,
 import { Sheet } from "@/components/ui/sheet";
 import { DataList, type Column } from "@/components/ui/data-list";
 import { n, NO_FINANCE_REASON, useAccounts, useMoneyAccounts, useSettings } from "./shared";
+import { useUpload } from "@/features/documents/useUpload";
+import { FilePicker, LinkedFiles, type VaultFile } from "@/features/documents/vault";
 
 type Status = "pending" | "posted" | "rejected" | "reimbursed";
 const STATUSES: { value: Status; label: string }[] = [
@@ -43,9 +45,19 @@ export interface Expense {
 type Proposal = { id: string; ref: string; title: string; type: string; amount_paise: number | null; status: string };
 
 const isUrl = (s: string) => /^https?:\/\/\S+$/i.test(s.trim());
+const VAULT_REF = /^vault:([0-9a-f-]{36})\s*/i;
 
 function Evidence({ value }: { value: string }) {
   if (!value) return <span className="text-subtle">None added</span>;
+  const vault = VAULT_REF.exec(value);
+  if (vault) {
+    const rest = value.slice(vault[0].length).trim();
+    return (
+      <span className="break-words">
+        Receipt file in the vault (below){rest ? ` · ${rest}` : ""}
+      </span>
+    );
+  }
   return isUrl(value) ? (
     <a href={value} target="_blank" rel="noopener noreferrer" className="break-all text-info underline">
       {value}
@@ -74,6 +86,8 @@ export default function ExpensesPage() {
     });
 
   const q = useList<Expense>("v_expenses", { order: [{ column: "expense_date", ascending: false }, { column: "created_at", ascending: false }] });
+  const receipts = useList<VaultFile>("v_files", { columns: "id,linked_id,archived,is_latest", filters: [["linked_type", "eq", "expense"]] });
+  const withFile = useMemo(() => new Set((receipts.data ?? []).filter((f) => f.is_latest && !f.archived).map((f) => f.linked_id)), [receipts.data]);
   const settings = useSettings();
   const limit = settings.data?.spending_approval_threshold_paise;
 
@@ -103,6 +117,7 @@ export default function ExpensesPage() {
     { key: "amount", header: "Amount", align: "right", cell: (e) => money(e.amount_paise), csv: (e) => (n(e.amount_paise) / 100).toFixed(2), className: "whitespace-nowrap" },
     { key: "paid", header: "Paid by", hideOnMobile: true, cell: paidByText },
     { key: "who", header: "Submitted by", hideOnMobile: true, cell: (e) => e.requester_name ?? "—" },
+    { key: "receipt", header: "Receipt", hideOnMobile: true, cell: (e) => (withFile.has(e.id) ? "File attached" : e.evidence_ref ? "Reference" : "None") },
     { key: "status", header: "Status", hideOnMobile: true, className: "whitespace-nowrap", cell: (e) => <StatusBadge status={e.status} />, csv: (e) => e.status },
   ];
 
@@ -165,7 +180,14 @@ type AddForm = { date: string; amount: number; category: string; description: st
 function AddExpenseForm({ onDone, onCancel }: { onDone: (id?: string) => void; onCancel: () => void }) {
   const accounts = useAccounts();
   const money_ = useMoneyAccounts();
+  const { can } = useSession();
   const cmd = useCommand<Record<string, unknown>, string>("submit_expense", { success: "Expense submitted for review" });
+  const link = useCommand<{ p_file: string; p: Record<string, unknown> }>("update_file", { silent: true });
+  const { upload, busy: uploading } = useUpload();
+  const [receipt, setReceipt] = useState<File | null>(null);
+  // the vault id of `receipt` once uploaded, so a retried submit doesn't upload it twice
+  const uploaded = useRef<{ file: File; id: string } | null>(null);
+  const canAttach = can("operations");
   const { register, handleSubmit, watch, formState } = useForm<AddForm>({
     defaultValues: { date: todayIST(), category: "", description: "", paid_by: "business", account: "", evidence: "" },
   });
@@ -173,7 +195,23 @@ function AddExpenseForm({ onDone, onCancel }: { onDone: (id?: string) => void; o
   const categories = accounts.data?.filter((a) => a.is_expense_category && a.active) ?? [];
 
   const submit = handleSubmit(async (v) => {
+    // Order: upload the receipt first, then submit the expense with evidence_ref
+    // "vault:<fileId>", then link the file to the new expense. Uploading first
+    // means the expense record itself points at its receipt (evidence_ref can't
+    // be changed after submission), and a failed upload stops before anything
+    // is posted. If the submit then fails, the file stays in the vault
+    // (unlinked, category "receipt") and is reused on the next try.
+    let fileId: string | null = null;
+    if (receipt) {
+      if (uploaded.current?.file === receipt) fileId = uploaded.current.id;
+      else {
+        fileId = await upload(receipt, { category: "receipt", title: `Receipt · ${v.description.trim() || receipt.name}` });
+        if (!fileId) return; // toast shown; nothing submitted
+        uploaded.current = { file: receipt, id: fileId };
+      }
+    }
     try {
+      const evidence = [fileId ? `vault:${fileId}` : "", v.evidence.trim()].filter(Boolean).join(" ");
       const id = await cmd.mutateAsync({
         p: {
           expense_date: v.date,
@@ -182,9 +220,17 @@ function AddExpenseForm({ onDone, onCancel }: { onDone: (id?: string) => void; o
           description: v.description.trim(),
           paid_by: v.paid_by,
           paid_from_account_id: v.paid_by === "business" ? v.account : null,
-          evidence_ref: v.evidence.trim(),
+          evidence_ref: evidence,
         },
       });
+      if (fileId) {
+        try {
+          await link.mutateAsync({ p_file: fileId, p: { linked_type: "expense", linked_id: id } });
+        } catch {
+          /* the expense still names the file in its evidence; it can be linked from the vault */
+        }
+      }
+      uploaded.current = null;
       onDone(id);
     } catch {
       /* toast shown */
@@ -248,18 +294,23 @@ function AddExpenseForm({ onDone, onCancel }: { onDone: (id?: string) => void; o
           ))}
         </SelectField>
       )}
+      {canAttach ? (
+        <FilePicker file={receipt} onChange={setReceipt} label="Attach receipt (optional)" compact />
+      ) : (
+        <p className="text-[13px] text-muted">Attaching receipt files needs the operations permission. Add a link or reference below instead.</p>
+      )}
       <TextField
         label="Receipt link or reference"
         optional
-        placeholder="Drive link, invoice no. or UPI transaction ID"
+        placeholder="Invoice no., UPI transaction ID or a link"
         {...register("evidence")}
-        hint="Uploading receipt files isn't built yet. Paste a link to the receipt (e.g. Google Drive) or a reference number."
+        hint="Use this as well as, or instead of, a file."
       />
       <div className="flex flex-wrap justify-end gap-2 border-t border-line pt-4">
         <Button variant="ghost" onClick={onCancel}>
           Cancel
         </Button>
-        <Button type="submit" variant="primary" loading={cmd.isPending}>
+        <Button type="submit" variant="primary" loading={cmd.isPending || uploading}>
           Submit expense
         </Button>
       </div>
@@ -313,6 +364,16 @@ function ExpenseSheet({ id, expense: e, loading, limit, onClose }: { id?: string
               )}
             </p>
           )}
+
+          <LinkedFiles
+            linkedType="expense"
+            linkedId={e.id}
+            category="receipt"
+            attachLabel="Attach receipt"
+            titleFor={(f) => `Receipt · ${e.ref} · ${f.name}`}
+            heading={<h3 className="text-sm font-semibold">Receipt files</h3>}
+            emptyText="No receipt file attached."
+          />
 
           {mode === "approve" && <ApproveForm expense={e} limit={limit} onDone={close} onCancel={() => setMode(null)} />}
           {mode === "reject" && <RejectForm expense={e} onDone={close} onCancel={() => setMode(null)} />}

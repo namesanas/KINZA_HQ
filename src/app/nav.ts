@@ -10,12 +10,13 @@ export interface NavArea {
 
 /** Five primary areas (bottom tabs on phones, sidebar sections on desktop). */
 export const AREAS: NavArea[] = [
-  { key: "home", label: "Home", icon: Home, to: "/app", links: [{ to: "/app", label: "Overview" }, { to: "/app/notifications", label: "Needs attention" }, { to: "/app/activity", label: "Activity" }] },
+  { key: "home", label: "Home", icon: Home, to: "/app", links: [{ to: "/app", label: "Overview" }, { to: "/app/notifications", label: "Notifications" }, { to: "/app/review", label: "Weekly review" }, { to: "/app/activity", label: "Activity" }] },
   {
     key: "commerce", label: "Commerce", icon: ShoppingBag, to: "/app/orders",
     links: [
       { to: "/app/orders", label: "Orders" },
       { to: "/app/products", label: "Products" },
+      { to: "/app/costing", label: "Costing" },
       { to: "/app/customers", label: "Customers" },
       { to: "/app/returns", label: "Returns" },
     ],
@@ -45,14 +46,17 @@ export const AREAS: NavArea[] = [
       { to: "/app/workspace", label: "Overview" },
       { to: "/app/tasks", label: "Tasks" },
       { to: "/app/proposals", label: "Proposals" },
+      { to: "/app/designs", label: "Designs" },
+      { to: "/app/meetings", label: "Meetings" },
+      { to: "/app/documents", label: "Documents" },
       { to: "/app/settings/business", label: "Settings" },
     ],
   },
 ];
 
 export function areaFor(path: string): NavArea {
-  if (path === "/app" || path.startsWith("/app/notifications") || path.startsWith("/app/activity")) return AREAS[0];
-  if (/^\/app\/(orders|products|customers|returns)/.test(path)) return AREAS[1];
+  if (path === "/app" || /^\/app\/(notifications|activity|review)/.test(path)) return AREAS[0];
+  if (/^\/app\/(orders|products|costing|customers|returns)/.test(path)) return AREAS[1];
   if (/^\/app\/(inventory|purchases|suppliers|production)/.test(path)) return AREAS[2];
   if (path.startsWith("/app/finance")) return AREAS[3];
   return AREAS[4];

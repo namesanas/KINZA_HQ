@@ -45,5 +45,22 @@
   "43": "make-icons.mjs",
   "44": "sheet.tsx",
   "45": "vite.config.ts",
-  "46": "vitest.config.ts"
+  "46": "vitest.config.ts",
+  "47": "CostingPage.tsx",
+  "48": "DocumentsPage.tsx",
+  "49": "backend.ts",
+  "50": "helpers.ts",
+  "51": "WeeklyReviewPage.tsx",
+  "52": "NotificationsPage.tsx",
+  "53": "queries.ts",
+  "54": "files.ts",
+  "55": "supabase-backend.ts",
+  "56": "KINZA HQ",
+  "57": "scripts",
+  "58": "package.json",
+  "59": "WorkspacePage",
+  "60": "lucide-react",
+  "61": "@tanstack/react-query",
+  "62": "@types/react",
+  "63": "@types/react-dom"
 }

@@ -3,10 +3,11 @@ import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import { Bell, Search, LogOut, Settings, WifiOff, FlaskConical } from "lucide-react";
 import { AREAS, areaFor } from "./nav";
 import { useSession } from "@/lib/session";
-import { useCall } from "@/lib/queries";
+import { useList } from "@/lib/queries";
+import { useQuery } from "@tanstack/react-query";
 import { cx, LoadingRows } from "@/components/ui/ui";
 import { CommandPalette } from "./CommandPalette";
-import { todayIST } from "@/lib/format";
+
 
 function useOnline() {
   const [online, setOnline] = useState(typeof navigator === "undefined" ? true : navigator.onLine);
@@ -29,14 +30,24 @@ export function Wordmark({ className }: { className?: string }) {
 
 export default function AppShell() {
   const { pathname } = useLocation();
-  const { displayName, businessName, signOut, backend } = useSession();
+  const { displayName, businessName, signOut, backend, businessId, user } = useSession();
   const area = areaFor(pathname);
   const online = useOnline();
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const today = todayIST();
-  const attention = useCall<{ attention: unknown[] }>("dashboard", { p_from: today, p_to: today }, { staleTime: 60_000 });
-  const alertCount = attention.data?.attention?.length ?? 0;
+  // Sync this founder's notifications with the records on open and every 2 minutes.
+  useQuery({
+    queryKey: ["notifications-refresh", businessId],
+    queryFn: () => backend!.rpc("refresh_my_notifications", { p_business: businessId }),
+    enabled: Boolean(backend && businessId),
+    refetchInterval: 120_000,
+    refetchOnWindowFocus: true,
+  });
+  const unread = useList<{ id: number; snoozed_until: string | null }>("notifications", {
+    columns: "id,snoozed_until",
+    filters: [["user_id", "eq", user?.id ?? ""], ["resolved_at", "is", null], ["read_at", "is", null]],
+  }, { refetchInterval: 120_000 });
+  const alertCount = (unread.data ?? []).filter((n) => !n.snoozed_until || new Date(n.snoozed_until) < new Date()).length;
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -55,13 +66,13 @@ export default function AppShell() {
   }, [pathname]);
 
   return (
-    <div className="min-h-dvh md:pl-64">
+    <div className="min-h-dvh md:pl-64 print:pl-0">
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-obsidian focus:px-3 focus:py-2 focus:text-ivory">
         Skip to content
       </a>
 
       {/* Desktop sidebar */}
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col border-r border-line bg-paper md:flex" aria-label="Main navigation">
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col border-r border-line bg-paper md:flex print:hidden" aria-label="Main navigation">
         <Link to="/app" className="flex h-16 items-center px-6 text-[15px] text-obsidian">
           <Wordmark />
         </Link>
@@ -90,7 +101,7 @@ export default function AppShell() {
       </aside>
 
       {/* Top bar */}
-      <header className="sticky top-0 z-20 border-b border-line bg-ivory/90 backdrop-blur">
+      <header className="sticky top-0 z-20 border-b border-line bg-ivory/90 backdrop-blur print:hidden">
         {backend?.mode === "sandbox" && (
           <div className="flex items-center justify-center gap-2 bg-champagne/25 px-3 py-1.5 text-[12px] text-champagne-ink">
             <FlaskConical className="size-3.5" aria-hidden /> Sandbox: practice data stored only in this browser. Nothing here is real.
@@ -114,7 +125,7 @@ export default function AppShell() {
             <span className="hidden md:inline">Search orders, SKUs, people…</span>
             <kbd className="ml-auto hidden rounded border border-line px-1.5 text-[11px] md:inline">Ctrl K</kbd>
           </button>
-          <Link to="/app/notifications" className="relative rounded-lg p-2.5 text-ink hover:bg-line/60 md:ml-auto" aria-label={`Needs attention: ${alertCount}`}>
+          <Link to="/app/notifications" className="relative rounded-lg p-2.5 text-ink hover:bg-line/60 md:ml-auto" aria-label={`Notifications: ${alertCount} unread`}>
             <Bell className="size-5" aria-hidden />
             {alertCount > 0 && (
               <span className="absolute right-1 top-1 flex size-4 items-center justify-center rounded-full bg-bad text-[10px] font-semibold text-white">{alertCount}</span>
@@ -165,7 +176,7 @@ export default function AppShell() {
       </main>
 
       {/* Phone bottom tabs */}
-      <nav className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-line bg-paper pb-[env(safe-area-inset-bottom)] md:hidden" aria-label="Main navigation">
+      <nav className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-line bg-paper pb-[env(safe-area-inset-bottom)] md:hidden print:hidden" aria-label="Main navigation">
         {AREAS.map((a) => {
           const active = a.key === area.key;
           return (

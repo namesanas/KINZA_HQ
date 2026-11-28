@@ -21,6 +21,7 @@ export default function ProductDetailPage() {
   const q = useOne<Product>("products", id);
   const stock = useList<StockRow>("v_stock_overview", { filters: [["product_id", "eq", id]], order: [{ column: "sku" }] });
   const variants = useList<{ id: string; active: boolean }>("variants", { filters: [["product_id", "eq", id]], columns: "id,active" });
+  const linkedDesigns = useList<{ id: string; code: string; title: string }>("v_designs", { filters: [["product_id", "eq", id]], columns: "id,code,title" });
   const [editing, setEditing] = useState(false);
   const [variantId, setVariantId] = useState<string | null>(null);
   const status = useCommand<{ p_product: string; p: Record<string, unknown> }>("update_product", { success: "Product status updated." });
@@ -84,6 +85,16 @@ export default function ProductDetailPage() {
         }
       />
       {!canEdit && <p className="-mt-3 mb-5 text-[13px] text-muted">Editing products needs catalogue permission.</p>}
+      <p className="-mt-2 mb-5 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+        <Link to={`/app/costing?product=${p.id}${linkedDesigns.data?.[0] ? `&design=${linkedDesigns.data[0].id}` : ""}`} className="underline hover:text-ink">
+          Plan costs
+        </Link>
+        {(linkedDesigns.data ?? []).map((d) => (
+          <Link key={d.id} to={`/app/designs/${d.id}`} className="underline hover:text-ink">
+            Design {d.code}: {d.title}
+          </Link>
+        ))}
+      </p>
       {p.status === "archived" && <p className="mb-5 text-sm text-muted">Archived products stay in history and reports. Their variants can be switched off individually below.</p>}
 
       <div className="grid gap-6 lg:grid-cols-[1.6fr_1fr]">

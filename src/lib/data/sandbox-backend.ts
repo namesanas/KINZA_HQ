@@ -11,9 +11,10 @@ import { seedSandbox } from "./sandbox-seed";
 const migrationFiles = import.meta.glob("../../../supabase/migrations/*.sql", { query: "?raw", import: "default", eager: true }) as Record<string, string>;
 const MIGRATIONS = Object.keys(migrationFiles)
   .sort()
-  .map((k) => migrationFiles[k]);
+  .map((k) => ({ name: k.split("/").pop()!, sql: migrationFiles[k] }));
 
-const STORE = "idb://kinza-hq-sandbox-v1";
+// v2: fresh start for sandboxes created before migration tracking existed.
+const STORE = "idb://kinza-hq-sandbox-v2";
 const USER_KEY = "kinza-hq-sandbox-user";
 
 export const SANDBOX_USERS: (AuthUser & { name: string; role: string })[] = setup.founders.map((f, i) => ({
@@ -59,7 +60,8 @@ export async function resetSandbox() {
   localStorage.removeItem(USER_KEY);
   const d = await db();
   await d.close();
-  indexedDB.deleteDatabase("/pglite/kinza-hq-sandbox-v1");
+  indexedDB.deleteDatabase("/pglite/kinza-hq-sandbox-v2");
+  indexedDB.deleteDatabase("kinza-hq-sandbox-files");
   window.location.assign("/");
 }
 

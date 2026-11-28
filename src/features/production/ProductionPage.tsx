@@ -110,7 +110,19 @@ export default function ProductionPage() {
   );
 }
 
-type Form = { title: string; output_item_id: string; planned_qty: string; method: string; vendor_supplier_id: string; owner_founder_id: string; wip_location_id: string; design_ref: string; notes: string };
+/** Approved design versions (one per design at most), labelled with the design code and title. */
+function useApprovedArtwork(enabled: boolean) {
+  const versions = useList<{ id: string; design_id: string; version_no: number }>("design_versions", { columns: "id,design_id,version_no", filters: [["status", "eq", "approved"]] }, { enabled });
+  const designs = useList<{ id: string; code: string; title: string }>("designs", { columns: "id,code,title", order: [{ column: "code" }] }, { enabled });
+  const byId = new Map((designs.data ?? []).map((d) => [d.id, d]));
+  const options = (versions.data ?? [])
+    .map((v) => ({ ...v, code: byId.get(v.design_id)?.code ?? "", title: byId.get(v.design_id)?.title ?? "" }))
+    .filter((v) => v.code)
+    .sort((a, b) => a.code.localeCompare(b.code));
+  return { options, isLoading: versions.isLoading || designs.isLoading, error: versions.error ?? designs.error };
+}
+
+type Form = { title: string; output_item_id: string; planned_qty: string; method: string; vendor_supplier_id: string; owner_founder_id: string; wip_location_id: string; design_ref: string; design_version_id: string; notes: string };
 
 function NewJobSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
   const nav = useNavigate();
@@ -118,6 +130,7 @@ function NewJobSheet({ open, onClose }: { open: boolean; onClose: () => void }) 
   const suppliers = useSuppliers();
   const locations = useLocations();
   const founders = useList<{ id: string; full_name: string; status: string }>("founders", { order: [{ column: "full_name" }] });
+  const artwork = useApprovedArtwork(open);
   const cmd = useCommand<Record<string, unknown>, string>("create_production_job", { success: "Print run created" });
   const [err, setErr] = useState<unknown>(null);
   const { register, handleSubmit, formState, watch, setValue } = useSheetForm<Form>(open, {
@@ -129,6 +142,7 @@ function NewJobSheet({ open, onClose }: { open: boolean; onClose: () => void }) 
     owner_founder_id: "",
     wip_location_id: defaultLocationId(locations.data),
     design_ref: "",
+    design_version_id: "",
     notes: "",
   });
   const e = formState.errors;
@@ -152,7 +166,8 @@ function NewJobSheet({ open, onClose }: { open: boolean; onClose: () => void }) 
           vendor_supplier_id: f.vendor_supplier_id || null,
           owner_founder_id: f.owner_founder_id || null,
           wip_location_id: f.wip_location_id || null,
-          design_ref: f.design_ref.trim(),
+          design_ref: f.design_ref.trim() || artwork.options.find((a) => a.id === f.design_version_id)?.code || "",
+          design_version_id: f.design_version_id || null,
           notes: f.notes.trim(),
         },
       });
@@ -230,6 +245,19 @@ function NewJobSheet({ open, onClose }: { open: boolean; onClose: () => void }) 
                 {f.full_name}
               </option>
             ))}
+        </SelectField>
+        <SelectField
+          label="Artwork version"
+          optional
+          hint={artwork.isLoading ? "Loading approved artwork…" : artwork.error ? "Couldn't load approved artwork." : !artwork.options.length ? "No approved artwork yet. Approve a version on a design first, or leave this empty." : "Only approved versions can be printed."}
+          {...register("design_version_id")}
+        >
+          <option value="">No linked artwork</option>
+          {artwork.options.map((a) => (
+            <option key={a.id} value={a.id}>
+              {`${a.code} · ${a.title} · v${a.version_no}`}
+            </option>
+          ))}
         </SelectField>
         <TextField label="Design reference" optional placeholder="Design code or artwork link" {...register("design_ref")} />
         <TextareaField label="Notes" optional {...register("notes")} />

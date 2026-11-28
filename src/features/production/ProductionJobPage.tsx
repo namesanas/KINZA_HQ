@@ -72,6 +72,11 @@ export default function ProductionJobPage() {
   const q = useOne<Job>("v_production_jobs", id);
   const costs = useList<Cost>("production_costs", { filters: [["job_id", "eq", id ?? ""]], order: [{ column: "created_at" }] }, { enabled: Boolean(id) });
   const moves = useList<Movement>("v_stock_movements", { filters: [["source_type", "eq", "production_job"], ["source_id", "eq", id ?? ""]] }, { enabled: Boolean(id) });
+  // v_production_jobs predates design_version_id (its j.* was expanded at creation), so read the column from the table.
+  const link = useOne<{ id: string; design_version_id: string | null }>("production_jobs", id);
+  const dvId = q.data?.design_version_id ?? link.data?.design_version_id ?? undefined;
+  const version = useOne<{ id: string; design_id: string; version_no: number; status: string }>("design_versions", dvId);
+  const design = useOne<{ id: string; code: string; title: string }>("designs", version.data?.design_id);
   useStockItems(); // warm the cache for the sheets
   const cancel = useCommand("cancel_production_job", { success: "Print run cancelled" });
   const [sheet, setSheet] = useState<SheetName>(null);
@@ -152,6 +157,20 @@ export default function ProductionJobPage() {
                 ["Vendor", j.vendor_name ?? "In-house"],
                 ["Work in progress at", j.wip_location_name],
                 ["Owner", j.owner_name ?? "—"],
+                ...(dvId
+                  ? ([
+                      [
+                        "Artwork",
+                        version.data && design.data ? (
+                          <Link to={`/app/designs/${design.data.id}`} className="underline hover:text-ink">{`${design.data.code} · ${design.data.title} · version ${version.data.version_no}`}</Link>
+                        ) : version.error || design.error ? (
+                          "Couldn't load the linked artwork"
+                        ) : (
+                          "Loading…"
+                        ),
+                      ],
+                    ] as [string, React.ReactNode][])
+                  : []),
                 ["Design reference", j.design_ref || "—"],
                 ["Started", dateTime(j.created_at)],
                 ...(j.notes ? ([["Notes", <span className="whitespace-pre-line">{j.notes}</span>]] as [string, React.ReactNode][]) : []),

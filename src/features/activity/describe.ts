@@ -63,6 +63,20 @@ export function describeActivity(a: { action: string; summary?: Record<string, u
     "member.join": `joined KINZA HQ`,
     "business.setup": `set up the business`,
     "account.create": `added money account ${s.name ?? ""}`,
+    "design.create": `added design${ref}${s.title ? ` “${s.title}”` : ""}`,
+    "design.update": `updated a design${s.title ? ` (“${s.title}”)` : ""}`,
+    "design.rights": `marked originality check on${ref} as ${s.status ?? "updated"}`,
+    "design.version": `added version ${s.version ?? ""} of design${ref}`,
+    "design.approve_version": `approved version ${s.version ?? ""} of design${ref}`,
+    "design.link_product": `linked design${ref} to a product`,
+    "design.stage": `moved design${ref}${s.from ? ` from ${String(s.from).replace(/_/g, " ")}` : ""}${s.to ? ` to ${String(s.to).replace(/_/g, " ")}` : ""}`,
+    "meeting.create": `added meeting notes${s.title ? ` “${s.title}”` : ""}`,
+    "meeting.update": `updated meeting notes${s.title ? ` “${s.title}”` : ""}`,
+    "meeting.decision": `recorded a meeting decision${s.decision ? `: “${s.decision}”` : ""}`,
+    "file.upload": `uploaded ${s.title ? `“${s.title}”` : "a document"}${Number(s.version) > 1 ? ` (version ${s.version})` : ""}`,
+    "file.update": `updated a document${s.title ? ` (“${s.title}”)` : ""}`,
+    "file.archive": `archived a document`,
+    "costing.save": `saved a costing estimate${s.name ? ` “${s.name}”` : ""}`,
   };
   return map[a.action] ?? a.action.replace(/[._]/g, " ");
 }

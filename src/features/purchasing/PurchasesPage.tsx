@@ -1,6 +1,6 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { PackageCheck, Plus, Zap } from "lucide-react";
+import { PackageCheck, Paperclip, Plus, Zap } from "lucide-react";
 import { useSession } from "@/lib/session";
 import { useList } from "@/lib/queries";
 import { date, money, todayIST } from "@/lib/format";
@@ -11,6 +11,8 @@ import { n, useSettings } from "@/features/inventory/stock";
 import { ReceiveSheet } from "./ReceiveSheet";
 import { NewPurchaseOrderSheet, PayBillSheet } from "./sheets";
 import type { GoodsReceipt, PurchaseOrder, SupplierBill } from "./shared";
+import { Sheet } from "@/components/ui/sheet";
+import { LinkedFiles, type VaultFile } from "@/features/documents/vault";
 
 type Tab = "orders" | "receipts" | "bills";
 type Action = "new" | "receive" | "quick";
@@ -26,6 +28,19 @@ export default function PurchasesPage() {
   const orders = useList<PurchaseOrder>("v_purchase_orders", { order: [{ column: "created_at", ascending: false }] });
   const receipts = useList<GoodsReceipt>("v_goods_receipts", { order: [{ column: "received_date", ascending: false }, { column: "created_at", ascending: false }] });
   const bills = useList<SupplierBill>("v_supplier_bills", { order: [{ column: "bill_date", ascending: false }, { column: "created_at", ascending: false }] });
+  const billFiles = useList<VaultFile>("v_files", { columns: "id,linked_id,archived,is_latest", filters: [["linked_type", "eq", "supplier_bill"]] });
+  const fileCount = useMemo(() => {
+    const m = new Map<string, number>();
+    billFiles.data?.filter((f) => f.is_latest && !f.archived).forEach((f) => f.linked_id && m.set(f.linked_id, (m.get(f.linked_id) ?? 0) + 1));
+    return m;
+  }, [billFiles.data]);
+  const filesFor = params.get("files");
+  const setFilesFor = (id: string | null) => {
+    const next = new URLSearchParams(params);
+    if (id) next.set("files", id);
+    else next.delete("files");
+    setParams(next, { replace: !id });
+  };
 
   const canBuy = can("purchasing.manage");
   const canPay = can("finance.post");
@@ -97,6 +112,19 @@ export default function PurchasesPage() {
     { key: "amount", header: "Amount", align: "right", cell: (b) => money(b.amount_paise), csv: (b) => n(b.amount_paise) / 100, hideOnMobile: true },
     { key: "outstanding", header: "Outstanding", align: "right", cell: (b) => (n(b.outstanding_paise) > 0 ? `${money(b.outstanding_paise)} due` : "Nothing due"), csv: (b) => n(b.outstanding_paise) / 100 },
     { key: "status", header: "Status", cell: (b) => <StatusBadge status={b.status} />, csv: (b) => b.status },
+    {
+      key: "files",
+      header: "Invoice files",
+      csv: (b) => fileCount.get(b.id) ?? 0,
+      cell: (b) => {
+        const c = fileCount.get(b.id) ?? 0;
+        return (
+          <Button size="sm" variant="ghost" icon={<Paperclip className="size-4" aria-hidden />} onClick={() => setFilesFor(b.id)} aria-label={`${c ? `Invoice files (${c})` : "Attach invoice"} for ${b.ref}`}>
+            {c ? `${c} file${c === 1 ? "" : "s"}` : "Attach invoice"}
+          </Button>
+        );
+      },
+    },
     {
       key: "pay",
       header: "",
@@ -224,6 +252,26 @@ export default function PurchasesPage() {
       <ReceiveSheet open={action === "receive" && canReceive} onClose={closeAction} mode="direct" />
       <ReceiveSheet open={action === "quick" && canQuick} onClose={closeAction} mode="quick" />
       <PayBillSheet bill={payBill} onClose={() => setPayBill(null)} />
+      <BillFilesSheet billId={filesFor} bill={bills.data?.find((b) => b.id === filesFor)} onClose={() => setFilesFor(null)} />
     </>
+  );
+}
+
+/** Supplier invoices (PDF/photo) attached to a bill, stored in the document vault. */
+function BillFilesSheet({ billId, bill, onClose }: { billId: string | null; bill?: SupplierBill; onClose: () => void }) {
+  return (
+    <Sheet open={Boolean(billId)} onClose={onClose} title={bill ? `Files for ${bill.ref}` : "Bill files"} description={bill ? `${bill.supplier_name} · ${money(bill.amount_paise)}` : undefined}>
+      {billId && (
+        <LinkedFiles
+          linkedType="supplier_bill"
+          linkedId={billId}
+          category="invoice"
+          attachLabel="Attach invoice"
+          titleFor={(f) => `Invoice · ${bill?.ref ?? "bill"}${bill?.supplier_reference ? ` · ${bill.supplier_reference}` : ""} · ${f.name}`}
+          emptyText="No invoice attached yet. Attach the supplier's invoice PDF or a photo of it."
+        />
+      )}
+      <p className="mt-4 text-[12px] text-subtle">Files are private to the founders and kept in Documents. They're never deleted.</p>
+    </Sheet>
   );
 }

@@ -1,16 +1,16 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import type { PGlite } from "@electric-sql/pglite";
-import { createLocalDb, rpc, select, type Claims, type SelectOptions } from "../src/lib/data/local-db";
+import { createLocalDb, rpc, select, type Claims, type Migration, type SelectOptions } from "../src/lib/data/local-db";
 import setup from "../supabase/seed/founders.json";
 
 const MIGRATIONS_DIR = join(__dirname, "..", "supabase", "migrations");
 
-export function loadMigrations(): string[] {
+export function loadMigrations(): Migration[] {
   return readdirSync(MIGRATIONS_DIR)
     .filter((f) => f.endsWith(".sql"))
     .sort()
-    .map((f) => readFileSync(join(MIGRATIONS_DIR, f), "utf8"));
+    .map((f) => ({ name: f, sql: readFileSync(join(MIGRATIONS_DIR, f), "utf8") }));
 }
 
 export const USERS = {

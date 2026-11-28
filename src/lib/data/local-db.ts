@@ -46,19 +46,24 @@ export function toDbError(e: unknown): DbError {
   return new DbError(code, err?.detail || (code === "database_error" || code === "forbidden" ? msg : undefined));
 }
 
-export async function createLocalDb(migrations: string[], dataDir?: string): Promise<PGlite> {
+export type Migration = { name: string; sql: string };
+
+/** Opens (or creates) the local database and applies any migrations it hasn't run yet, in name order. */
+export async function createLocalDb(migrations: Migration[], dataDir?: string): Promise<PGlite> {
   // Return dates/timestamps as ISO strings, exactly like Supabase's REST API does.
   const iso = (v: string) => v.replace(" ", "T").replace(/([+-]\d{2})$/, "$1:00");
   const parsers = { [types.DATE]: (v: string) => v, [types.TIMESTAMPTZ]: iso, [types.TIMESTAMP]: iso };
   const db = new PGlite(dataDir, { parsers });
   await db.waitReady;
-  const done = await db
-    .query<{ exists: boolean }>("select to_regclass('public.businesses') is not null as exists")
-    .then((r) => r.rows[0]?.exists)
-    .catch(() => false);
-  if (!done) {
-    await db.exec(AUTH_SHIM);
-    for (const sql of migrations) await db.exec(sql);
+  await db.exec("create schema if not exists local_meta; create table if not exists local_meta.applied (name text primary key, applied_at timestamptz default now())");
+  const applied = new Set((await db.query<{ name: string }>("select name from local_meta.applied")).rows.map((r) => r.name));
+  if (!applied.size) await db.exec(AUTH_SHIM);
+  for (const m of [...migrations].sort((a, b) => a.name.localeCompare(b.name))) {
+    if (applied.has(m.name)) continue;
+    await db.transaction(async (tx) => {
+      await tx.exec(m.sql);
+      await tx.query("insert into local_meta.applied (name) values ($1)", [m.name]);
+    });
   }
   return db;
 }

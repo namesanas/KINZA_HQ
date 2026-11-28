@@ -10,12 +10,14 @@ import { useToast } from "@/components/ui/toast";
  * Read a view. Every list in the app reads from a `v_*` view or a table; RLS
  * decides what the signed-in founder can see.
  */
-export function useList<T = any>(view: string, opts: SelectOptions = {}, extra?: Partial<UseQueryOptions<T[]>>) {
+/** Pass `noBusiness: true` for tables without business_id (e.g. profiles). */
+export function useList<T = any>(view: string, opts: SelectOptions & { noBusiness?: boolean } = {}, extra?: Partial<UseQueryOptions<T[]>>) {
   const { backend, businessId } = useSession();
-  const filters = [...(opts.filters ?? []), ["business_id", "eq", businessId] as const];
+  const { noBusiness, ...rest } = opts;
+  const filters = noBusiness ? [...(rest.filters ?? [])] : [...(rest.filters ?? []), ["business_id", "eq", businessId] as const];
   return useQuery<T[]>({
     queryKey: ["list", view, businessId, opts],
-    queryFn: () => backend!.select<T>(view, { ...opts, filters: filters as SelectOptions["filters"] }),
+    queryFn: () => backend!.select<T>(view, { ...rest, filters: filters as SelectOptions["filters"] }),
     enabled: Boolean(backend && businessId) && (extra?.enabled ?? true),
     ...extra,
   });

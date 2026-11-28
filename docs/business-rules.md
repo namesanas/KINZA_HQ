@@ -72,3 +72,25 @@ These are checked live and never auto-fixed:
 - order payments match payment records
 - the ledger is balanced
 - open bills match payables
+
+## Designs (Phase 2)
+- Stages: idea → researching → designing → sample requested → sample review → approved → ready to launch → launched → archived (plus rejected / cancelled, which need a reason).
+- **Approved** needs an approved artwork version and an originality/licensing check marked *clear* (with a note on how it was checked). **Ready to launch** needs a linked product. **Launched** needs that product to be active. Stages after sample review move one step at a time; going back for a revision is always allowed.
+- Approving a version freezes it (artwork/mockup can't change, even by a direct database edit) and supersedes the previous approved version. Versions are never deleted.
+- Print runs can name the exact approved version they used, which traces sample → launch → production → sales. After launch, the design shows units sold, revenue, cost and returns from orders.
+- Editing designs needs `catalog.manage`. Any founder can add review notes.
+
+## Costing
+Estimated contribution per sale = selling price − garment − printing − packaging − seller-paid shipping − channel/payment fees − marketing per unit − expected returns allowance. Margin = contribution ÷ price. This is a planning estimate, separate from ledger results and before tax. Saved scenarios keep their inputs, and the result is computed in the database.
+
+## Meetings
+Decisions are permanent records (never edited or deleted). Anything that needs formal authority links to a proposal. Action items are ordinary tasks linked to the meeting.
+
+## Document vault
+Files live in a private storage bucket, in a folder per business, and only active members can read or add them. Downloads use links that expire after 60 seconds. Allowed: PDF, images, Office files, CSV/text, AI/PSD, ZIP, up to 25 MB. SVG/HTML are refused because they can carry scripts. Files are never overwritten or deleted: a change is a new version, and old files are archived. Each file can be linked to a record (expense receipt, supplier invoice, design artwork, meeting minutes).
+
+## Notifications
+Each founder's notifications are worked out from the records on open and every 2 minutes. They're deduplicated, and they resolve themselves when the condition clears (e.g. you voted, the order shipped). Founders can mark them read, snooze them (up to 30 days) or mute a kind. Finance-only alerts (overdue bills, expenses to review) go only to founders with finance permission. There are no push or email alerts yet, so nothing appears on a lock screen.
+
+## Weekly business review
+Generated on demand for any Monday–Sunday week from posted records. It covers sales by channel, orders and dispatch speed, top products, returns, production yield, low stock, expenses, cash in/out, tasks, decisions, design moves and the reconciliation result.

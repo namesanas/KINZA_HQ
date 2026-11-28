@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import { Link } from "react-router-dom";
-import { ChevronRight, CheckSquare, History, Settings, Vote } from "lucide-react";
+import { CalendarDays, ChevronRight, CheckSquare, FileText, History, Palette, Settings, Vote } from "lucide-react";
 import { useList } from "@/lib/queries";
 import { useSession } from "@/lib/session";
 import { date } from "@/lib/format";
@@ -105,6 +105,9 @@ export default function WorkspacePage() {
           {[
             { to: "/app/tasks", label: "Tasks", hint: "My tasks, all tasks, board", icon: CheckSquare },
             { to: "/app/proposals", label: "Proposals", hint: "Open, drafts and decisions", icon: Vote },
+            { to: "/app/designs", label: "Designs", hint: "Pipeline from idea to launch", icon: Palette },
+            { to: "/app/meetings", label: "Meetings", hint: "Notes and decisions", icon: CalendarDays },
+            { to: "/app/documents", label: "Documents", hint: "Agreements, invoices, artwork", icon: FileText },
             { to: "/app/settings/business", label: "Settings", hint: "Business, team, profile", icon: Settings },
             { to: "/app/activity", label: "Activity", hint: "Full audit log", icon: History },
           ].map((l) => (
@@ -119,7 +122,7 @@ export default function WorkspacePage() {
         </nav>
 
         <p className="text-[13px] text-muted">
-          Coming later, not built yet: design pipeline, content studio, marketing campaigns, document vault and meeting notes.
+          Coming later (Phase 3), not built yet: content studio and marketing campaigns.
         </p>
       </div>
     </>

@@ -48,9 +48,15 @@ Reinvestment start date, voting thresholds, the spending approval limit, revenue
 | Reports: P&L, trial balance, stock valuation, reconciliation, CSV exports | implemented |
 | Proposals & votes (frozen rules, versions, apply), spending approval gate | implemented, tested |
 | Tasks with comments | implemented, browser-checked |
+| Design pipeline (stages, rights check, frozen artwork versions, launch performance) | implemented, tested |
+| Product costing calculator with saved scenarios | implemented, tested |
+| Meeting notes, permanent decisions, action items | implemented, tested |
+| Document vault (private, versioned, never deleted; receipts/invoices/artwork attachments) | implemented, tested |
+| Notification centre (per founder, dedupe, snooze, mute) | implemented, tested |
+| Weekly business review (printable) | implemented, tested |
 | PWA install, offline banner, update prompt | implemented |
 | **Deployed to Supabase / hosting** | **not yet**: needs company accounts (docs/deployment.md) |
-| Design pipeline, content studio, marketing campaigns, document vault, meeting notes, notification rules, CSV order import, barcode scanning, channel integrations | **not started** (Phases 2–3 of the handoff) |
+| Content studio, marketing campaigns, CSV order import, channel/courier integrations (Phase 3); barcode scanning, forecasting, AI (Phase 4); push/email alerts, recurring tasks | **not started** |
 
 "Tested" means covered by `npm test` (database level, PGlite). "Browser-checked" means the flows were clicked through in the sandbox at desktop and phone widths. True concurrent-transaction tests and a backup/restore drill must run against the real Supabase project before production (release gate in docs/deployment.md).
 
@@ -66,7 +72,7 @@ Reinvestment start date, voting thresholds, the spending approval limit, revenue
 ## Known limitations
 - Shipments are whole-order (partial shipments are blocked, not mis-recorded).
 - Tax/GST fields are refused until an accountant-approved tax setup exists.
-- Expense evidence is a link/reference. File upload (document vault) is not built yet.
-- No push or email notifications; "Needs attention" is computed live in the app.
+- Uploaded files that fail to register stay as orphan bytes in storage (rare; harmless, private).
+- No push or email notifications yet; the in-app notification centre refreshes every 2 minutes.
 - Lists refresh on focus and after every change (no realtime subscriptions yet).
 - The chart of accounts and accounting defaults (docs/decisions/0002) need an accountant's review.
