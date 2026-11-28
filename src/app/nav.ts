@@ -19,6 +19,7 @@ export const AREAS: NavArea[] = [
       { to: "/app/costing", label: "Costing" },
       { to: "/app/customers", label: "Customers" },
       { to: "/app/returns", label: "Returns" },
+      { to: "/app/channels", label: "Channels & import" },
     ],
   },
   {
@@ -37,6 +38,7 @@ export const AREAS: NavArea[] = [
       { to: "/app/finance/transactions", label: "Transactions" },
       { to: "/app/finance/expenses", label: "Expenses" },
       { to: "/app/finance/capital", label: "Capital" },
+      { to: "/app/finance/settlements", label: "Settlements" },
       { to: "/app/finance/reports", label: "Reports" },
     ],
   },
@@ -47,6 +49,8 @@ export const AREAS: NavArea[] = [
       { to: "/app/tasks", label: "Tasks" },
       { to: "/app/proposals", label: "Proposals" },
       { to: "/app/designs", label: "Designs" },
+      { to: "/app/marketing", label: "Marketing" },
+      { to: "/app/content", label: "Content" },
       { to: "/app/meetings", label: "Meetings" },
       { to: "/app/documents", label: "Documents" },
       { to: "/app/settings/business", label: "Settings" },
@@ -56,7 +60,7 @@ export const AREAS: NavArea[] = [
 
 export function areaFor(path: string): NavArea {
   if (path === "/app" || /^\/app\/(notifications|activity|review)/.test(path)) return AREAS[0];
-  if (/^\/app\/(orders|products|costing|customers|returns)/.test(path)) return AREAS[1];
+  if (/^\/app\/(orders|products|costing|customers|returns|channels)/.test(path)) return AREAS[1];
   if (/^\/app\/(inventory|purchases|suppliers|production)/.test(path)) return AREAS[2];
   if (path.startsWith("/app/finance")) return AREAS[3];
   return AREAS[4];

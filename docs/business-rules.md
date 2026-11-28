@@ -94,3 +94,19 @@ Each founder's notifications are worked out from the records on open and every 2
 
 ## Weekly business review
 Generated on demand for any Monday–Sunday week from posted records. It covers sales by channel, orders and dispatch speed, top products, returns, production yield, low stock, expenses, cash in/out, tasks, decisions, design moves and the reconciliation result.
+
+## Channels and order import (Phase 3)
+- Every channel shares one stock pool. Marketplace listing IDs map to your SKUs and never create separate stock.
+- CSV import: preview first (nothing saved), then import. Rows with the same order reference become one order. An order reference already imported on that channel, or repeated in the file, is skipped as a duplicate, so importing the same file twice never creates orders twice. Each order is created on its own, so one bad row (unknown SKU, too little stock to confirm) is reported without blocking the others. A downloadable report lists every row.
+- No live marketplace, courier or payment-gateway connection is made. Each needs seller eligibility and permitted API access checked first. A future connector would feed the same import function.
+
+## Settlements
+A payout lists the orders it covers with gross amount and fees. The ledger gets money received (net) plus platform fees, against receivables (or customer advances if revenue isn't recognised yet). Each order is marked paid by its gross amount. Orders paid less or more than was due are flagged as discrepancies, and the remaining balance stays visible as owed.
+
+## Marketing
+- Campaigns: budget, dates, owner, creative links. Results are entered per period with a **source** (typed in by hand, or a platform export, which needs a note saying which report). Return on spend and cost per order are computed from those entries and never presented as verified attribution. Orders that used the campaign's discount codes are counted from real orders.
+- Discount codes: percent or fixed, optional cap, minimum order, dates and usage limit. They're applied to draft orders and checked and computed by the database. If the discount is later changed by hand, the code is detached, so code attribution stays honest.
+- Influencer collaborations and customer/lead follow-ups are simple tracked records.
+
+## Content studio
+Idea → script → shoot → edit → review → approved → scheduled → published. An item can't be scheduled or published until approved, and publishing needs the link. Engagement numbers are typed from the app's insights with their source and date. Scheduling is a plan; nothing posts automatically. Large raw video stays in shared storage and is linked.

@@ -54,9 +54,13 @@ Reinvestment start date, voting thresholds, the spending approval limit, revenue
 | Document vault (private, versioned, never deleted; receipts/invoices/artwork attachments) | implemented, tested |
 | Notification centre (per founder, dedupe, snooze, mute) | implemented, tested |
 | Weekly business review (printable) | implemented, tested |
+| Channels, listing IDs, CSV order import (preview, no duplicates, row report) | implemented, tested |
+| Marketplace settlements with fees and discrepancy flags | implemented, tested |
+| Marketing: campaigns with sourced metrics, discount codes, influencers, follow-ups | implemented, tested |
+| Content studio: pipeline, calendar, approval gate, sourced engagement | implemented, tested |
 | PWA install, offline banner, update prompt | implemented |
 | **Deployed to Supabase / hosting** | **not yet**: needs company accounts (docs/deployment.md) |
-| Content studio, marketing campaigns, CSV order import, channel/courier integrations (Phase 3); barcode scanning, forecasting, AI (Phase 4); push/email alerts, recurring tasks | **not started** |
+| Live marketplace / courier / payment / social API connections (need eligibility + API terms checked first); barcode scanning, forecasting, AI (Phase 4); push/email alerts, recurring tasks | **not started** |
 
 "Tested" means covered by `npm test` (database level, PGlite). "Browser-checked" means the flows were clicked through in the sandbox at desktop and phone widths. True concurrent-transaction tests and a backup/restore drill must run against the real Supabase project before production (release gate in docs/deployment.md).
 

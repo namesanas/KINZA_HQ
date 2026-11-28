@@ -17,6 +17,10 @@ const DesignDetailPage = p(() => import("@/features/designs/DesignDetailPage"));
 const MeetingsPage = p(() => import("@/features/meetings/MeetingsPage"));
 const MeetingDetailPage = p(() => import("@/features/meetings/MeetingDetailPage"));
 const DocumentsPage = p(() => import("@/features/documents/DocumentsPage"));
+const MarketingPage = p(() => import("@/features/marketing/MarketingPage"));
+const ContentPage = p(() => import("@/features/content/ContentPage"));
+const ChannelsPage = p(() => import("@/features/channels/ChannelsPage"));
+const SettlementsPage = p(() => import("@/features/finance/SettlementsPage"));
 
 const OrdersPage = p(() => import("@/features/orders/OrdersPage"));
 const OrderEditPage = p(() => import("@/features/orders/OrderEditPage"));
@@ -73,6 +77,10 @@ export const routes: RouteObject[] = [
       { path: "meetings", element: <MeetingsPage /> },
       { path: "meetings/:id", element: <MeetingDetailPage /> },
       { path: "documents", element: <DocumentsPage /> },
+      { path: "marketing", element: <MarketingPage /> },
+      { path: "content", element: <ContentPage /> },
+      { path: "channels", element: <ChannelsPage /> },
+      { path: "finance/settlements", element: <SettlementsPage /> },
 
       { path: "orders", element: <OrdersPage /> },
       { path: "orders/new", element: <OrderEditPage /> },

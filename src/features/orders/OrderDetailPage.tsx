@@ -1,3 +1,4 @@
+import { DiscountCode } from "./DiscountCode";
 import { useMemo, useState, type ReactNode } from "react";
 import { Link, useParams } from "react-router-dom";
 import { ExternalLink } from "lucide-react";
@@ -220,6 +221,8 @@ export default function OrderDetailPage() {
               <TotalRow k="Balance due" v={money(Math.max(Number(o.balance_due_paise), 0))} strong tone={Number(o.balance_due_paise) > 0 && o.order_status !== "cancelled" ? "warn" : undefined} />
             </dl>
             <p className="mt-3 text-[12px] text-subtle">Payment method: {methodLabel(o.payment_method)}</p>
+            {o.order_status === "draft" && can("sales.manage") && <DiscountCode orderId={o.id} current={(o as any).discount_code ?? null} discountPaise={Number(o.discount_paise)} />}
+            {o.order_status !== "draft" && (o as any).discount_code && <p className="mt-1 text-[12px] text-subtle">Discount code: {(o as any).discount_code}</p>}
           </Card>
 
           <Card title="Payments" padded={false}>

@@ -76,6 +76,17 @@ export function describeActivity(a: { action: string; summary?: Record<string, u
     "file.upload": `uploaded ${s.title ? `“${s.title}”` : "a document"}${Number(s.version) > 1 ? ` (version ${s.version})` : ""}`,
     "file.update": `updated a document${s.title ? ` (“${s.title}”)` : ""}`,
     "file.archive": `archived a document`,
+    "listing.save": `mapped listing ${s.external ?? ""} on ${s.channel ?? "a channel"}`,
+    "channel.save": `updated channel ${s.code ?? ""}`,
+    "orders.import": `imported orders (${s.created ?? 0} created, ${s.duplicates ?? 0} duplicates, ${s.errors ?? 0} problems)`,
+    "settlement.record": `recorded payout${ref}${rupees(s.gross_paise)}`,
+    "campaign.save": `saved campaign “${s.name ?? ""}”`,
+    "campaign.metrics": `added campaign numbers (${s.source ?? "manual"})`,
+    "influencer.save": `updated collaboration with ${s.name ?? "an influencer"}`,
+    "promotion.save": `saved discount code ${s.code ?? ""}`,
+    "order.discount": `applied code ${s.code ?? ""} to${ref}`,
+    "follow_up.save": `updated a follow-up`,
+    "content.save": `updated content “${s.title ?? ""}”${s.stage ? ` (${String(s.stage).replace(/_/g, " ")})` : ""}`,
     "costing.save": `saved a costing estimate${s.name ? ` “${s.name}”` : ""}`,
   };
   return map[a.action] ?? a.action.replace(/[._]/g, " ");

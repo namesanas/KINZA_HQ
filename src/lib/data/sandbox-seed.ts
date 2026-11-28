@@ -141,4 +141,20 @@ export async function seedSandbox(db: PGlite, business: string, users: U[]) {
   });
   await call(muzammil, "add_meeting_decision", { p_meeting: mt, p_body: "Launch Drop 01 on Instagram first (sample decision)" });
   await call(muzammil, "save_task", { p: { title: "Draft launch caption", owner_founder_id: f.r, entity_type: "meeting", entity_id: mt, due_date: day(3) } });
+
+  // Phase 3: a campaign with numbers, a code, a collab, content in the pipeline, a listing
+  const camp = await call<string>(rehan, "save_campaign", {
+    p: { name: "Drop 01 launch (sample)", channel: "instagram", objective: "launch", status: "active", owner_founder_id: f.r, start_date: day(-5), end_date: day(10), budget_paise: 300000 },
+  });
+  await call(rehan, "add_campaign_metrics", { p: { campaign_id: camp, period_start: day(-5), period_end: day(-1), spend_paise: 50000, reach: 4200, clicks: 180, orders: 2, revenue_paise: 255600 } });
+  await call(rehan, "save_promotion", { p: { code: "DROP01", description: "Launch week 10% off (sample)", kind: "percent", value: 1000, max_discount_paise: 15000, campaign_id: camp, ends_on: day(10) } });
+  await call(rehan, "save_influencer", { p: { name: "Sample Creator", handle: "@sample.creator", followers: 12000, status: "agreed", gifted_items: "1 × Through-Needle Tee", deliverables: "1 reel, 2 stories", campaign_id: camp } });
+  await call(rehan, "save_follow_up", { p: { lead_name: "Sample boutique, Bandra", contact: "@sample.boutique", reason: "Asked about wholesale for Drop 01", owner_founder_id: f.r, due_date: day(2) } });
+  await call(rehan, "save_channel_listing", { p: { channel_code: "marketplace", variant_id: varL.id, external_listing_id: "SAMPLE-LIST-001" } });
+  const c1 = await call<string>(ayan, "save_content_item", { p: { title: "Drop 01 teaser reel (sample)", format: "reel", stage: "edit", owner_founder_id: f.y, campaign_id: camp, product_id: p1, planned_date: day(1), shot_list: "Needle close-up, thread pull, model walk" } });
+  const c2 = await call<string>(ayan, "save_content_item", { p: { title: "Packing orders BTS (sample)", format: "story", stage: "idea", owner_founder_id: f.y, planned_date: day(5) } });
+  const c3 = await call<string>(ayan, "save_content_item", { p: { title: "Launch post (sample)", format: "carousel", stage: "approved", owner_founder_id: f.y, campaign_id: camp, planned_date: day(-3) } });
+  await call(ayan, "save_content_item", { p: { id: c3, stage: "published", published_url: "https://www.instagram.com/" } });
+  await call(ayan, "save_content_item", { p: { id: c3, metrics: { views: 3100, likes: 240, saves: 31 }, metrics_source: "Instagram Insights (sample numbers)" } });
+  void c1; void c2;
 }
