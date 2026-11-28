@@ -9,7 +9,7 @@
       "responsibilities": "Business, finance, budgets, commercial planning and vendor negotiations",
       "ownership_bps": 2500,
       "committed_capital_paise": 300000,
-      "email": "muzammil@example.com",
+      "email": "muzammil@kinzanoir.live",
       "capabilities": ["operations", "expense.submit", "proposals", "finance.post", "purchasing.manage"]
     },
     {
@@ -18,7 +18,7 @@
       "responsibilities": "Product design, design assets, product development, web development and technology",
       "ownership_bps": 2500,
       "committed_capital_paise": 300000,
-      "email": "anas@example.com",
+      "email": "anas@kinzanoir.live",
       "capabilities": ["operations", "expense.submit", "proposals", "catalog.manage", "settings.manage"]
     },
     {
@@ -27,7 +27,7 @@
       "responsibilities": "Marketing, sales, campaigns, channels and customer relationships",
       "ownership_bps": 2500,
       "committed_capital_paise": 300000,
-      "email": "rehan@example.com",
+      "email": "rehan@kinzanoir.live",
       "capabilities": ["operations", "expense.submit", "proposals", "sales.manage"]
     },
     {
@@ -36,7 +36,7 @@
       "responsibilities": "Reels, photography, editing, content and publishing plans",
       "ownership_bps": 2500,
       "committed_capital_paise": 300000,
-      "email": "ayan@example.com",
+      "email": "ayan@kinzanoir.live",
       "capabilities": ["operations", "expense.submit", "proposals", "content.manage"]
     }
   ]

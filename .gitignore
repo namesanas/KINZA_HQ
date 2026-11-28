@@ -9,3 +9,4 @@ coverage/
 .DS_Store
 supabase/.temp/
 supabase/setup.generated.sql
+supabase/database.generated.sql
