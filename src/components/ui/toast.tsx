@@ -26,7 +26,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   return (
     <Ctx.Provider value={{ show }}>
       {children}
-      <div ref={host} {...{ popover: "manual" }} className="pointer-events-none fixed inset-x-0 bottom-20 top-auto z-[60] m-0 flex w-full flex-col items-center gap-2 overflow-visible border-0 bg-transparent p-0 px-4 md:bottom-6" aria-live="polite">
+      <div ref={host} {...{ popover: "manual" }} className="pointer-events-none fixed inset-x-0 bottom-20 top-auto z-[60] m-0 flex w-full flex-col items-center gap-2 overflow-visible border-0 bg-transparent p-0 px-4 lg:bottom-6" aria-live="polite">
         {items.map((t) => (
           <div
             key={t.id}

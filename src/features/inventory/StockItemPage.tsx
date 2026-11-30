@@ -137,7 +137,7 @@ export default function StockItemPage() {
           <Stat label="Incoming" value={n(it.incoming)} hint="On open purchase orders, not available yet" />
         </div>
 
-        <div className="grid gap-6 lg:grid-cols-[1.3fr_1fr]">
+        <div className="grid gap-6 grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
           <Card title="Value and balances">
             <Details
               items={[

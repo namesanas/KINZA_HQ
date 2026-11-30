@@ -86,7 +86,7 @@ export default function HomePage() {
             <Stat label="Stock available" value={d.stock_available_units} hint="Finished units on hand minus reserved" to="/app/inventory" />
           </div>
 
-          <div className="grid gap-6 lg:grid-cols-[1.6fr_1fr]">
+          <div className="grid gap-6 grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
             <Card title="Net sales" actions={<span className="text-[13px] text-muted">Gross profit {money(d.gross_profit_paise)}</span>}>
               {d.sales_trend.some((p) => Number(p.net_sales_paise) !== 0) ? (
                 <div className="h-56" role="img" aria-label={`Daily net sales from ${date(from)} to ${date(to)}`}>

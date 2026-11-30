@@ -100,7 +100,7 @@ export default function InventoryPage() {
       />
       {!canOps && <div className="-mt-3 mb-4"><PermissionNote>Only founders with operations permission can change stock.</PermissionNote></div>}
 
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+      <div className="flex flex-col gap-3 xl:flex-row xl:items-start xl:justify-between">
         <Tabs
           items={VIEWS.map((v) => ({ value: v.value, label: v.label, count: items.data ? items.data.filter(v.test).length : undefined }))}
           value={view}

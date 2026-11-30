@@ -373,7 +373,7 @@ export default function CostingPage() {
         }
       />
 
-      <div className="grid gap-6 lg:grid-cols-[1.15fr_1fr] lg:items-start">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:items-start">
         <Card
           title={loaded ? `Scenario: ${loaded.name}${dirty ? " (edited)" : ""}` : "New scenario"}
           actions={

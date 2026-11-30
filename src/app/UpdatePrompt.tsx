@@ -8,7 +8,7 @@ export function UpdatePrompt() {
   } = useRegisterSW();
   if (!needRefresh) return null;
   return (
-    <div role="status" className="fixed inset-x-4 bottom-20 z-[70] mx-auto flex max-w-md items-center gap-3 rounded-xl bg-obsidian px-4 py-3 text-sm text-ivory shadow-lg md:bottom-6">
+    <div role="status" className="fixed inset-x-4 bottom-20 z-[70] mx-auto flex max-w-md items-center gap-3 rounded-xl bg-obsidian px-4 py-3 text-sm text-ivory shadow-lg lg:bottom-6">
       <span className="flex-1">A new version of KINZA HQ is ready.</span>
       <button className="rounded-lg px-2 py-1 text-ivory/70 hover:text-ivory" onClick={() => setNeedRefresh(false)}>
         Later

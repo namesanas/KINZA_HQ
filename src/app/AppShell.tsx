@@ -66,13 +66,13 @@ export default function AppShell() {
   }, [pathname]);
 
   return (
-    <div className="min-h-dvh md:pl-64 print:pl-0">
+    <div className="min-h-dvh lg:pl-64 print:pl-0">
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-obsidian focus:px-3 focus:py-2 focus:text-ivory">
         Skip to content
       </a>
 
       {/* Desktop sidebar */}
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col border-r border-line bg-paper md:flex print:hidden" aria-label="Main navigation">
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col border-r border-line bg-paper lg:flex print:hidden" aria-label="Main navigation">
         <Link to="/app" className="flex h-16 items-center px-6 text-[15px] text-obsidian">
           <Wordmark />
         </Link>
@@ -112,20 +112,20 @@ export default function AppShell() {
             <WifiOff className="size-4" aria-hidden /> You're offline. Data shown may be out of date and changes can't be saved.
           </div>
         )}
-        <div className="flex h-14 items-center gap-2 px-4 md:h-16 md:px-8">
-          <Link to="/app" className="text-[14px] text-obsidian md:hidden">
+        <div className="flex h-14 items-center gap-2 px-4 lg:h-16 lg:px-8">
+          <Link to="/app" className="text-[14px] text-obsidian lg:hidden">
             <Wordmark />
           </Link>
           <button
             onClick={() => setPaletteOpen(true)}
-            className="ml-auto flex h-10 items-center gap-2 rounded-lg border border-line-strong bg-paper px-3 text-sm text-muted hover:border-ink md:ml-0 md:w-80"
+            className="ml-auto flex h-10 items-center gap-2 rounded-lg border border-line-strong bg-paper px-3 text-sm text-muted hover:border-ink lg:ml-0 lg:w-80"
             aria-label="Search and quick actions"
           >
             <Search className="size-4" aria-hidden />
-            <span className="hidden md:inline">Search orders, SKUs, people…</span>
-            <kbd className="ml-auto hidden rounded border border-line px-1.5 text-[11px] md:inline">Ctrl K</kbd>
+            <span className="hidden lg:inline">Search orders, SKUs, people…</span>
+            <kbd className="ml-auto hidden rounded border border-line px-1.5 text-[11px] lg:inline">Ctrl K</kbd>
           </button>
-          <Link to="/app/notifications" className="relative rounded-lg p-2.5 text-ink hover:bg-line/60 md:ml-auto" aria-label={`Notifications: ${alertCount} unread`}>
+          <Link to="/app/notifications" className="relative rounded-lg p-2.5 text-ink hover:bg-line/60 lg:ml-auto" aria-label={`Notifications: ${alertCount} unread`}>
             <Bell className="size-5" aria-hidden />
             {alertCount > 0 && (
               <span className="absolute right-1 top-1 flex size-4 items-center justify-center rounded-full bg-bad text-[10px] font-semibold text-white">{alertCount}</span>
@@ -155,7 +155,7 @@ export default function AppShell() {
           </div>
         </div>
         {/* Area sub-navigation (phones) */}
-        <nav className="flex gap-1 overflow-x-auto px-4 pb-2 md:hidden" aria-label={`${area.label} sections`}>
+        <nav className="flex gap-1 overflow-x-auto px-4 pb-2 lg:hidden" aria-label={`${area.label} sections`}>
           {area.links.map((l) => (
             <NavLink
               key={l.to}
@@ -169,14 +169,14 @@ export default function AppShell() {
         </nav>
       </header>
 
-      <main id="main" className="mx-auto max-w-6xl px-4 pb-28 pt-6 md:px-8 md:pb-12">
+      <main id="main" className="mx-auto max-w-6xl px-4 pb-28 pt-6 lg:px-8 lg:pb-12">
         <Suspense fallback={<LoadingRows />}>
           <Outlet />
         </Suspense>
       </main>
 
       {/* Phone bottom tabs */}
-      <nav className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-line bg-paper pb-[env(safe-area-inset-bottom)] md:hidden print:hidden" aria-label="Main navigation">
+      <nav className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-line bg-paper pb-[env(safe-area-inset-bottom)] lg:hidden print:hidden" aria-label="Main navigation">
         {AREAS.map((a) => {
           const active = a.key === area.key;
           return (

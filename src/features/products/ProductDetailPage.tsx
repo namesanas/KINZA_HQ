@@ -97,7 +97,7 @@ export default function ProductDetailPage() {
       </p>
       {p.status === "archived" && <p className="mb-5 text-sm text-muted">Archived products stay in history and reports. Their variants can be switched off individually below.</p>}
 
-      <div className="grid gap-6 lg:grid-cols-[1.6fr_1fr]">
+      <div className="grid gap-6 grid-cols-[minmax(0,1fr)] xl:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
         <Card title="Variants" padded={false}>
           {stock.isLoading ? (
             <LoadingRows rows={3} />

@@ -177,7 +177,7 @@ export default function OrderDetailPage() {
         </p>
       )}
 
-      <div className="grid gap-6 lg:grid-cols-[1.6fr_1fr]">
+      <div className="grid gap-6 grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
         <div className="min-w-0 space-y-6">
           <Card title="Items" padded={false}>
             {lines.isLoading ? (

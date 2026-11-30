@@ -340,7 +340,7 @@ export default function OrderEditPage() {
           </p>
         )}
 
-        <div className="sticky bottom-16 z-10 -mx-4 border-t border-line bg-paper/95 px-4 py-3 backdrop-blur md:bottom-0 md:mx-0 md:rounded-xl md:border">
+        <div className="sticky bottom-16 z-10 -mx-4 border-t border-line bg-paper/95 px-4 py-3 backdrop-blur lg:bottom-0 lg:mx-0 lg:rounded-xl lg:border">
           <div className="flex flex-wrap items-center justify-end gap-2">
             <ButtonLink to={back} variant="ghost">
               Cancel
