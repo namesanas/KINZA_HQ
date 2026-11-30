@@ -26,6 +26,7 @@ const KINDS: { kind: string; label: string; body: string; needs?: Capability; ne
   { kind: "task_due", label: "Task due", body: "One of your tasks is due within a day, or is overdue." },
   { kind: "task_assigned", label: "Task assigned", body: "Another founder gave you a task in the last 14 days." },
   { kind: "dispatch_due", label: "Ready to ship", body: "A confirmed order is allocated or packed and waiting to go out.", needs: "operations", needsNote: "Needs operations permission" },
+  { kind: "web_order", label: "New website order", body: "Someone ordered or sent a print request on kinzanoir.live.", needs: "sales.manage", needsNote: "Needs sales permission" },
   { kind: "low_stock", label: "Low stock", body: "A finished item has dropped to its reorder level." },
   { kind: "payment_overdue", label: "Payment overdue", body: "COD delivered more than 7 days ago and not remitted, or a supplier bill past its due date (bills need finance permission)." },
   { kind: "return_inspection", label: "Return to inspect", body: "A return has arrived and is waiting for inspection.", needs: "operations", needsNote: "Needs operations permission" },

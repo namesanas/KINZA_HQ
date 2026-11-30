@@ -157,4 +157,27 @@ export async function seedSandbox(db: PGlite, business: string, users: U[]) {
   await call(ayan, "save_content_item", { p: { id: c3, stage: "published", published_url: "https://www.instagram.com/" } });
   await call(ayan, "save_content_item", { p: { id: c3, metrics: { views: 3100, likes: 240, saves: 31 }, metrics_source: "Instagram Insights (sample numbers)" } });
   void c1; void c2;
+
+  // Website orders inbox: what kinzanoir.live sends (normally via the website server's key)
+  await call(rehan, "save_channel_listing", { p: { channel_code: "website", variant_id: varL.id, external_listing_id: "through-needle-tee/Black/L" } });
+  const receive = (p: Record<string, unknown>) =>
+    db.transaction(async (tx) => {
+      await tx.query("select set_config('request.jwt.claims', $1, true)", [JSON.stringify({ role: "service_role" })]);
+      await tx.query("select public.receive_web_order($1::uuid, $2::jsonb)", [business, JSON.stringify(p)]);
+    });
+  await receive({
+    external_ref: "KN-261130-4821", kind: "order", payment_method: "UPI",
+    customer: { name: "Sample Customer (fake)", phone: "+91 90000 00001" },
+    ship_to: { line1: "12 Sample Street", city: "Pune", pincode: "411001" },
+    lines: [{ listing_id: "through-needle-tee/Black/L", slug: "through-needle-tee", title: "Through-Needle Tee", colour: "Black", size: "L", qty: 1, unit_price_paise: 129900 }],
+    subtotal_paise: 129900, shipping_paise: 0, total_paise: 129900, note: "Please pack it as a gift (sample)",
+  });
+  await receive({
+    external_ref: "KN-261130-7310", kind: "custom", payment_method: "Cash on delivery",
+    customer: { name: "Sample Studio Client (fake)", phone: "+91 90000 00002", instagram: "@sample.client" },
+    ship_to: { line1: "4 Sample Lane", city: "Delhi", pincode: "110001" },
+    lines: [{ slug: "studio-hoodie", title: "Custom hoodie (print studio)", colour: "Oxblood", size: "M", qty: 3, unit_price_paise: 189900,
+      custom: { garment: "Hoodie", areas: ["Front", "Back"], layers: 3, method: "DTF" } }],
+    subtotal_paise: 569700, shipping_paise: 7900, total_paise: 577600, note: "Team hoodies for our college fest (sample)",
+  });
 }

@@ -14,10 +14,10 @@ export function loadMigrations(): Migration[] {
 }
 
 export const USERS = {
-  muzammil: { sub: "00000000-0000-4000-8000-000000000001", email: "muzammil@example.com" },
-  anas: { sub: "00000000-0000-4000-8000-000000000002", email: "anas@example.com" },
-  rehan: { sub: "00000000-0000-4000-8000-000000000003", email: "rehan@example.com" },
-  ayan: { sub: "00000000-0000-4000-8000-000000000004", email: "ayan@example.com" },
+  muzammil: { sub: "00000000-0000-4000-8000-000000000001", email: "muzammil@kinzanoir.live" },
+  anas: { sub: "00000000-0000-4000-8000-000000000002", email: "anas@kinzanoir.live" },
+  rehan: { sub: "00000000-0000-4000-8000-000000000003", email: "rehan@kinzanoir.live" },
+  ayan: { sub: "00000000-0000-4000-8000-000000000004", email: "ayan@kinzanoir.live" },
   outsider: { sub: "00000000-0000-4000-8000-000000000099", email: "outsider@example.com" },
 } satisfies Record<string, Claims>;
 

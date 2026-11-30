@@ -23,6 +23,7 @@ const ChannelsPage = p(() => import("@/features/channels/ChannelsPage"));
 const SettlementsPage = p(() => import("@/features/finance/SettlementsPage"));
 
 const OrdersPage = p(() => import("@/features/orders/OrdersPage"));
+const WebOrdersPage = p(() => import("@/features/web-orders/WebOrdersPage"));
 const OrderEditPage = p(() => import("@/features/orders/OrderEditPage"));
 const OrderDetailPage = p(() => import("@/features/orders/OrderDetailPage"));
 const ReturnsPage = p(() => import("@/features/returns/ReturnsPage"));
@@ -83,6 +84,7 @@ export const routes: RouteObject[] = [
       { path: "finance/settlements", element: <SettlementsPage /> },
 
       { path: "orders", element: <OrdersPage /> },
+      { path: "web-orders", element: <WebOrdersPage /> },
       { path: "orders/new", element: <OrderEditPage /> },
       { path: "orders/:id/edit", element: <OrderEditPage /> },
       { path: "orders/:id", element: <OrderDetailPage /> },

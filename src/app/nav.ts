@@ -15,6 +15,7 @@ export const AREAS: NavArea[] = [
     key: "commerce", label: "Commerce", icon: ShoppingBag, to: "/app/orders",
     links: [
       { to: "/app/orders", label: "Orders" },
+      { to: "/app/web-orders", label: "Website orders" },
       { to: "/app/products", label: "Products" },
       { to: "/app/costing", label: "Costing" },
       { to: "/app/customers", label: "Customers" },
@@ -60,7 +61,7 @@ export const AREAS: NavArea[] = [
 
 export function areaFor(path: string): NavArea {
   if (path === "/app" || /^\/app\/(notifications|activity|review)/.test(path)) return AREAS[0];
-  if (/^\/app\/(orders|products|costing|customers|returns|channels)/.test(path)) return AREAS[1];
+  if (/^\/app\/(orders|web-orders|products|costing|customers|returns|channels)/.test(path)) return AREAS[1];
   if (/^\/app\/(inventory|purchases|suppliers|production)/.test(path)) return AREAS[2];
   if (path.startsWith("/app/finance")) return AREAS[3];
   return AREAS[4];

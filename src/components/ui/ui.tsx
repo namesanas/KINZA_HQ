@@ -235,6 +235,8 @@ export function Badge({ tone = "neutral", children }: { tone?: Tone; children: R
 const STATUS_TONE: Record<string, Tone> = {
   // generic
   draft: "neutral", open: "info", active: "good", archived: "neutral", cancelled: "neutral", closed: "neutral",
+  // website orders
+  new: "warn", converted: "good", dismissed: "neutral",
   // orders
   confirmed: "info", unallocated: "neutral", allocated: "info", awaiting_production: "warn", picking: "info", qc: "info",
   packed: "info", dispatched: "info", delivered: "good", failed_delivery: "bad", returned: "warn",
