@@ -24,8 +24,30 @@ function useOnline() {
   return online;
 }
 
+/**
+ * The approved KINZA NOIR Through-Needle logo (from the logo kit's Vector/Original.svg, unchanged)
+ * with a small "HQ" tag after NOIR. It scales with the font size of `className` (logo height = 2.6em).
+ */
 export function Wordmark({ className }: { className?: string }) {
-  return <span className={cx("font-serif tracking-[0.18em]", className)}>KINZA HQ</span>;
+  return (
+    <span className={cx("inline-flex leading-none", className)} role="img" aria-label="KINZA NOIR HQ">
+      <svg viewBox="0 0 170 83" className="h-[2.6em] w-auto shrink-0" aria-hidden="true" focusable="false">
+        <g fill="#29251f">
+          <path d="M26 14h5v13.3L45.5 14h7.1L37 28.4 53.4 45h-7.1L32.7 31.4 31 33v12h-5z" />
+          <path d="M74 14h4.9l17.3 22.8V14h4.8v31h-4.7L78.8 21.8V45H74z" />
+          <path d="M108 14h24v3.6L114.4 40.4h17.8V45H107v-3.6l17.7-22.8H108z" />
+          <path fillRule="evenodd" d="M148.6 14h5.2l13 31h-5.5l-3.1-7.8h-14.4l-3.2 7.8h-5.1zm2.5 5.4-5.5 13.4h10.9z" />
+          <path d="M2 50h4.2l16.6 22V50h4.1v30h-4.2L6.1 57.9V80H2z" />
+          <path fillRule="evenodd" d="M45.1 49.5c9 0 15.1 6.5 15.1 15.5s-6.1 15.5-15.1 15.5S30 74 30 65s6.1-15.5 15.1-15.5zm0 4.1c-6.4 0-10.7 4.7-10.7 11.4s4.3 11.4 10.7 11.4S55.8 71.7 55.8 65s-4.3-11.4-10.7-11.4z" />
+          <path fillRule="evenodd" d="M74 50h12.7c7.1 0 11.4 3.6 11.4 9.6 0 4.8-2.8 8.1-7.7 9.2L99.7 80h-5.4l-8.8-10.8h-7.1V80H74zm4.4 4v11.2h8.2c4.6 0 7.1-2 7.1-5.6S91.2 54 86.6 54z" />
+        </g>
+        <path fill="#632435" fillRule="evenodd" d="M65.2 12.8c-2.1 0-3.4 1.7-3.3 4l.9 26.1 2.4 37.5 2.4-37.5.9-26.1c.1-2.3-1.2-4-3.3-4zm0 2c.7 0 1.1.8 1.1 2.2v2.9c0 1.5-.4 2.2-1.1 2.2s-1.1-.7-1.1-2.2V17c0-1.4.4-2.2 1.1-2.2z" />
+        <path d="M65.2 18C65.8 7.8 75.5 2 85.2 3.3c3.2.4 5.4 1.3 7.9 2.5" fill="none" stroke="#9b7547" strokeWidth="1.8" strokeLinecap="round" />
+        {/* "HQ" sits in the empty space after NOIR, on NOIR's baseline; not part of the approved artwork */}
+        <text x="112" y="80" fill="#632435" fontSize="18" fontWeight="600" letterSpacing="4" fontFamily="inherit">HQ</text>
+      </svg>
+    </span>
+  );
 }
 
 export default function AppShell() {
