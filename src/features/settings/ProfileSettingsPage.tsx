@@ -8,7 +8,49 @@ import { errorMessage } from "@/lib/errors";
 import { money, percent } from "@/lib/format";
 import { Badge, Button, Card, Details, PageHeader, TextField } from "@/components/ui/ui";
 import { capLabel, type Founder } from "@/features/proposals/model";
+import { checkNewPassword } from "@/lib/password";
 import { SettingsNav } from "./SettingsNav";
+
+function ChangePasswordCard({ email }: { email: string }) {
+  const toast = useToast();
+  const [err, setErr] = useState<string>();
+  const { register, handleSubmit, reset, formState } = useForm<{ current: string; password: string; confirm: string }>();
+
+  const submit = handleSubmit(async ({ current, password, confirm }) => {
+    setErr(undefined);
+    if (!current) return setErr("Enter your current password.");
+    const problem = checkNewPassword(password, confirm);
+    if (problem) return setErr(problem);
+    if (password === current) return setErr("That's your current password. Choose a different one.");
+    try {
+      const { changePassword } = await import("@/lib/data/supabase-backend");
+      await changePassword(email, current, password);
+      reset({ current: "", password: "", confirm: "" });
+      toast.show({ tone: "good", text: "Password changed" });
+    } catch (e) {
+      setErr(errorMessage(e));
+    }
+  });
+
+  return (
+    <Card title="Change password">
+      <form onSubmit={submit} className="space-y-4" noValidate>
+        {/* hidden username helps password managers save the new password against the right account */}
+        <input type="email" autoComplete="username" value={email} readOnly hidden />
+        <TextField label="Current password" type="password" autoComplete="current-password" {...register("current")} className="max-w-md" />
+        <TextField label="New password" type="password" autoComplete="new-password" hint="At least 10 characters." {...register("password")} className="max-w-md" />
+        <TextField label="Repeat new password" type="password" autoComplete="new-password" {...register("confirm")} className="max-w-md" />
+        {err && <p role="alert" className="text-sm text-bad">{err}</p>}
+        <div>
+          <Button type="submit" variant="primary" loading={formState.isSubmitting}>
+            Change password
+          </Button>
+        </div>
+        <p className="text-[13px] text-muted">Forgot it? Sign out and use "Forgot password?" on the sign-in page.</p>
+      </form>
+    </Card>
+  );
+}
 
 export default function ProfileSettingsPage() {
   const { membership, user, businessName, refresh, signOut, backend } = useSession();
@@ -90,6 +132,8 @@ export default function ProfileSettingsPage() {
             <p className="mt-3 text-[13px] text-muted">Founder records and permissions change only through founder proposals.</p>
           </div>
         </Card>
+
+        {backend?.mode === "supabase" && <ChangePasswordCard email={user?.email ?? ""} />}
 
         <Card title="Sign out">
           <div className="flex flex-wrap gap-2">

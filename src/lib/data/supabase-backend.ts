@@ -10,6 +10,7 @@ export function supabase(): SupabaseClient {
     const key = import.meta.env.VITE_SUPABASE_ANON_KEY;
     if (!url || !key) throw new DbError("not_configured", "Supabase URL and anon key are not set. See README → Setup.");
     client = createClient(url, key, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
+    watchPasswordRecovery();
   }
   return client;
 }
@@ -78,9 +79,65 @@ export async function sendPasswordReset(email: string) {
   if (error) throw new DbError("reset_failed", error.message);
 }
 
+/** Turns Supabase auth errors about passwords into plain sentences. */
+function passwordError(error: { code?: string; message: string }): DbError {
+  const byCode: Record<string, string> = {
+    same_password: "That's your current password. Choose a different one.",
+    weak_password: "That password is too weak. Use a longer one with a mix of letters, numbers and symbols.",
+    session_not_found: "Your reset link has expired. Request a new one from the sign-in page.",
+    reauthentication_needed: "For security, sign out and sign in again, then change your password.",
+    over_request_rate_limit: "Too many attempts. Wait a few minutes and try again.",
+  };
+  if (error.code && byCode[error.code]) return new DbError("password_failed", byCode[error.code]);
+  if (/session missing/i.test(error.message)) return new DbError("password_failed", byCode.session_not_found);
+  return new DbError("password_failed", error.message);
+}
+
 export async function updatePassword(password: string) {
   const { error } = await supabase().auth.updateUser({ password });
-  if (error) throw new DbError("reset_failed", error.message);
+  if (error) throw passwordError(error);
+}
+
+/** Changes the signed-in user's password after checking the current one. */
+export async function changePassword(email: string, current: string, next: string) {
+  const sb = supabase();
+  const check = await sb.auth.signInWithPassword({ email, password: current });
+  if (check.error) {
+    throw new DbError("password_failed", /invalid/i.test(check.error.message) ? "Your current password is wrong." : check.error.message);
+  }
+  const { error } = await sb.auth.updateUser({ password: next });
+  if (error) throw passwordError(error);
+}
+
+/**
+ * Called on /reset-password. Reads any error Supabase put in the link
+ * (e.g. an expired link) and waits briefly for the recovery session to be
+ * picked up from the URL. Returns an error sentence, or null when ready.
+ */
+export async function prepareRecovery(): Promise<string | null> {
+  const params = new URLSearchParams(window.location.hash.slice(1) || window.location.search);
+  const code = params.get("error_code") ?? params.get("error");
+  if (code) {
+    return code === "otp_expired"
+      ? "This reset link has expired or was already used. Request a new one."
+      : (params.get("error_description")?.replace(/\+/g, " ") ?? "This reset link isn't valid. Request a new one.");
+  }
+  const sb = supabase();
+  for (let i = 0; i < 20; i++) {
+    const { data } = await sb.auth.getSession();
+    if (data.session) return null;
+    await new Promise((r) => setTimeout(r, 150));
+  }
+  return "This reset link has expired or was already used. Request a new one.";
+}
+
+/** If a recovery link lands anywhere other than /reset-password, send it there. */
+export function watchPasswordRecovery() {
+  supabase().auth.onAuthStateChange((event) => {
+    if (event === "PASSWORD_RECOVERY" && window.location.pathname !== "/reset-password") {
+      window.location.replace("/reset-password");
+    }
+  });
 }
 
 /** Signs out every device (session revocation). */
